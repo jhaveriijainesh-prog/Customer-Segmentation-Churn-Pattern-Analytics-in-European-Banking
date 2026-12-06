@@ -33,4 +33,4 @@ The raw CSV is retained unchanged. The checks below were run locally and do not 
 
 ## Scope and limitations
 
-This is a structural and basic value audit, not a check of the data's source provenance or a guarantee that every value is factually accurate. Segment boundaries and detailed distribution checks are part of the next analysis step.
+This is a structural and basic value audit, not a check of the data's source provenance or a guarantee that every value is factually accurate. The approved segment definitions and assignment counts are documented in [segmentation-summary.md](./segmentation-summary.md).

@@ -17,6 +17,8 @@ This is the ongoing project handoff log. Update it at the end of each project st
 - [Project understanding](./project-understanding.md)
 - [Execution plan](./execution-plan.md)
 - [Data audit](./data-audit.md)
+- [Segmentation summary](./segmentation-summary.md)
+- [Data preparation script](./prepare_data.py)
 - [Dependency manifest](./requirements.txt)
 
 The project PDF is also in the repository.
@@ -26,7 +28,8 @@ The project PDF is also in the repository.
 - Use Python for analysis, pandas for tabular work, JupyterLab for exploration, and Streamlit for the dashboard.
 - Keep the raw CSV unchanged. Exclude `CustomerId` and `Surname` as analytical features.
 - `Year` is 2025 for every row, so it has no temporal variation. Treat it as source metadata and exclude it from segment comparisons unless its meaning is clarified.
-- Use non-overlapping age groups: under 30, 30–45, 46–59, and 60+. Choose credit-score and tenure boundaries after inspecting their distributions. For balance, separate zero-balance customers from positive-balance customers before considering further groups.
+- Use non-overlapping age groups: under 30, 30–45, 46–59, and 60+. Step 2 finalized credit-score, tenure, and balance boundaries after inspecting distributions. For balance, zero-balance customers are a distinct group.
+- **Step 2 segment cutoffs approved by the user:** credit score low <=607, medium 608-696, high >=697; tenure new 0-3, mid-term 4-6, long-term 7-10; balance zero, low positive >0 through 119,839.69, high positive >119,839.69. These boundaries were selected without using the churn outcome.
 - Customer dataset was confirmed by the user to be sample data, not actual customer data; it and the project PDF were pushed to the private project repository.
 - Reuse a working branch for dependent steps; use separate branches for independent work streams.
 - Any failed validation blocks merging. No overrides.
@@ -54,9 +57,14 @@ The CSV contains 10,000 rows and 14 columns. The initial and repeat audits found
 - The raw CSV was not modified.
 - Step 1 commit `abe2322` was fast-forward merged to `main` and pushed. At the end of Step 1, both `main` and `work/churn-analysis` pointed to that commit, and the working tree was clean.
 - No permanent automated audit/test script has been added; the dataset assertions were run directly in the virtual environment.
+- **Step 2 completed:** added `prepare_data.py` to create the analysis-ready dataset, retaining `CustomerId` as a key and excluding `Surname` and constant `Year`; added `data/processed/` to `.gitignore` so generated row-level output stays local.
+- Step 2 validation passed: generated 10,000 rows, all customer keys unique, all four segment assignments populated, no `Surname` or `Year` in the output, and exact segment counts independently matched. The generated dataset is `data/processed/european_bank_segmented.csv` and is ignored by Git.
+- Boundary edge checks passed for the exact age, credit-score, tenure, and balance thresholds, confirming values on cutoffs are assigned to the documented groups.
+- Step 2 group counts: age Under 30 1,641; 30-45 6,248; 46-59 1,585; 60+ 526. Credit score Low 3,320; Medium 3,415; High 3,265. Tenure New 3,505; Mid-term 2,968; Long-term 3,527. Balance Zero 3,617; Low positive 3,192; High positive 3,191.
 
 ## Current status and next step
 
 **Step 1 — Setup and data audit: complete.**
+**Step 2 — Prepare analysis data and define segments: complete.**
 
-Next, proceed to data preparation and segmentation: define the analysis dataframe without identifier fields, inspect credit-score and tenure distributions, finalize group boundaries, and verify that resulting segments have useful sample sizes. Record the decisions and validation in this file when that step is complete.
+Next, proceed to Step 3: compare churn rates and counts across the approved segments and other required dimensions. Keep both rate and sample count visible; do not infer causation from group differences.
