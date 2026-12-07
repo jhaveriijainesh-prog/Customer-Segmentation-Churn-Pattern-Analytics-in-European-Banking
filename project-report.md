@@ -342,7 +342,7 @@ The dashboard, screenshots, README, detailed report, and PDF were committed as `
 
 ### 9.4 Publication
 
-The research paper, its PDF, generator support, project documentation, and refreshed project-report PDF are committed and pushed on `work/churn-analysis`. The final commit identifiers and verification results are recorded in the handoff log after publication.
+The research paper, its PDF, generator support, project documentation, and refreshed project-report PDF were committed as `6837fff` (`docs: add churn research paper`) and pushed successfully to `origin/work/churn-analysis` on 7 December 2026.
 
 ## 10. Next work
 

@@ -249,7 +249,8 @@ At the end of Step 4, the research paper was next. It is now complete; see the S
 - Extended `generate_project_report.py` with optional `--source` and `--output` arguments while preserving its existing defaults, enabling reproducible generation of the research-paper PDF.
 - Added `reports/research-paper.pdf`; refreshed the project report and project-report PDF, README, execution plan, and progress log.
 - The manuscript body is 2,583 words, excluding references and including table contents. The research-paper PDF is 9 pages with 4 embedded figures; the refreshed project-report PDF is 16 pages with 7 embedded images.
-- Validation passed: generator compilation and CLI help, custom-source and default PDF generation, PDF signatures and page/image counts, browser visual review, `pip check`, and `git diff --check`. Commit and push identifiers will be recorded after publication.
+- Validation passed: generator compilation and CLI help, custom-source and default PDF generation, PDF signatures and page/image counts, browser visual review, `pip check`, local Markdown link checks, and `git diff --check`.
+- Published as `6837fff` (`docs: add churn research paper`) and pushed to `origin/work/churn-analysis` on 7 December 2026.
 
 ### Current status and next work
 
