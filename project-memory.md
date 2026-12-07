@@ -19,7 +19,12 @@ This is the ongoing project handoff log. Update it at the end of each project st
 - [Data audit](./data-audit.md)
 - [Segmentation summary](./segmentation-summary.md)
 - [Data preparation script](./prepare_data.py)
+- [Chart generation script](./create_churn_charts.py)
+- [Detailed Markdown report](./project-report.md)
+- [PDF project report](./reports/project-report.pdf)
+- [PDF generation script](./generate_project_report.py)
 - [Dependency manifest](./requirements.txt)
+- [README with current analysis figures](./README.md)
 
 The project PDF is also in the repository.
 
@@ -34,6 +39,7 @@ The project PDF is also in the repository.
 - Reuse a working branch for dependent steps; use separate branches for independent work streams.
 - Any failed validation blocks merging. No overrides.
 - Update this log at the end of every step.
+- **Per user instruction (2026-12-07):** after every response on this project, update the detailed Markdown report with completed steps/substeps, decisions, results, and validation; regenerate the PDF; refresh the README and include relevant screenshots/figures; commit and push completed updates to the current project branch without asking. Do not label analysis figures as dashboard UI screenshots; add UI screenshots only after the dashboard exists and is validated.
 
 ## Dataset findings
 
@@ -61,10 +67,130 @@ The CSV contains 10,000 rows and 14 columns. The initial and repeat audits found
 - Step 2 validation passed: generated 10,000 rows, all customer keys unique, all four segment assignments populated, no `Surname` or `Year` in the output, and exact segment counts independently matched. The generated dataset is `data/processed/european_bank_segmented.csv` and is ignored by Git.
 - Boundary edge checks passed for the exact age, credit-score, tenure, and balance thresholds, confirming values on cutoffs are assigned to the documented groups.
 - Step 2 group counts: age Under 30 1,641; 30-45 6,248; 46-59 1,585; 60+ 526. Credit score Low 3,320; Medium 3,415; High 3,265. Tenure New 3,505; Mid-term 2,968; Long-term 3,527. Balance Zero 3,617; Low positive 3,192; High positive 3,191.
+- **Step 3 initial churn comparisons completed:** ran the segment tables from `data/processed/european_bank_segmented.csv` using `.venv\Scripts\python.exe`; all row and churner totals reconciled to 10,000 and 2,037 for every dimension.
+- Overall results: 2,037 churners, 7,963 retained customers, and 20.37% churn.
+- Segment results (customers / churners / within-segment churn rate / share of all churners):
+
+| Dimension | Segment | Customers | Churners | Churn rate | Share of churners |
+|---|---|---:|---:|---:|---:|
+| Geography | France | 5,014 | 810 | 16.15% | 39.76% |
+| Geography | Germany | 2,509 | 814 | 32.44% | 39.96% |
+| Geography | Spain | 2,477 | 413 | 16.67% | 20.27% |
+| Gender | Female | 4,543 | 1,139 | 25.07% | 55.92% |
+| Gender | Male | 5,457 | 898 | 16.46% | 44.08% |
+| Age | Under 30 | 1,641 | 124 | 7.56% | 6.09% |
+| Age | 30-45 | 6,248 | 956 | 15.30% | 46.93% |
+| Age | 46-59 | 1,585 | 810 | 51.10% | 39.76% |
+| Age | 60+ | 526 | 147 | 27.95% | 7.22% |
+| Credit score | Low | 3,320 | 713 | 21.48% | 35.00% |
+| Credit score | Medium | 3,415 | 673 | 19.71% | 33.04% |
+| Credit score | High | 3,265 | 651 | 19.94% | 31.96% |
+| Tenure | New (0-3) | 3,505 | 741 | 21.14% | 36.38% |
+| Tenure | Mid-term (4-6) | 2,968 | 608 | 20.49% | 29.85% |
+| Tenure | Long-term (7-10) | 3,527 | 688 | 19.51% | 33.78% |
+| Balance | Zero balance | 3,617 | 500 | 13.82% | 24.55% |
+| Balance | Low positive balance | 3,192 | 766 | 24.00% | 37.60% |
+| Balance | High positive balance | 3,191 | 771 | 24.16% | 37.85% |
+| Products | 1 | 5,084 | 1,409 | 27.71% | 69.17% |
+| Products | 2 | 4,590 | 348 | 7.58% | 17.08% |
+| Products | 3 | 266 | 220 | 82.71% | 10.80% |
+| Products | 4 | 60 | 60 | 100.00% | 2.95% |
+| Credit card | No | 2,945 | 613 | 20.81% | 30.09% |
+| Credit card | Yes | 7,055 | 1,424 | 20.18% | 69.91% |
+| Active member | No | 4,849 | 1,302 | 26.85% | 63.92% |
+| Active member | Yes | 5,151 | 735 | 14.27% | 36.08% |
+
+- Initial descriptive signals to investigate, not causal conclusions: Germany's rate is 32.44%; ages 46-59 have a 51.10% rate; customers with three or four products have elevated rates but small groups (266 and 60); inactive customers have a 26.85% rate; positive-balance groups are near 24%.
+- Removed the untracked `Untitled.ipynb`: it contained only exploratory profiling already documented in `segmentation-summary.md`, and its SQL-kernel metadata was misleading for this Python project. The Step 3 results above were freshly computed in the project Python environment without a database connection.
+- **Step 3 geography-by-age comparison completed:** all 12 geography-age cells were calculated from the prepared dataset, and customer/churner totals reconciled to 10,000/2,037.
+
+| Geography | Age group | Customers | Churners | Churn rate | Share of all churners |
+|---|---|---:|---:|---:|---:|
+| France | Under 30 | 866 | 45 | 5.20% | 2.21% |
+| France | 30-45 | 3,168 | 376 | 11.87% | 18.46% |
+| France | 46-59 | 706 | 321 | 45.47% | 15.76% |
+| France | 60+ | 274 | 68 | 24.82% | 3.34% |
+| Germany | Under 30 | 372 | 47 | 12.63% | 2.31% |
+| Germany | 30-45 | 1,522 | 385 | 25.30% | 18.90% |
+| Germany | 46-59 | 492 | 331 | 67.28% | 16.25% |
+| Germany | 60+ | 123 | 51 | 41.46% | 2.50% |
+| Spain | Under 30 | 403 | 32 | 7.94% | 1.57% |
+| Spain | 30-45 | 1,558 | 195 | 12.52% | 9.57% |
+| Spain | 46-59 | 387 | 158 | 40.83% | 7.76% |
+| Spain | 60+ | 129 | 28 | 21.71% | 1.37% |
+
+- Churn is highest for ages 46-59 in each geography: France 45.47%, Germany 67.28%, and Spain 40.83%. Germany has the highest rate within every age group. The 60+ cells (n=123-274) are smaller, so interpret those rates with their counts; these are descriptive associations, not causal effects.
+- **Step 3 engagement-by-tenure comparison completed:** compared active-member status within each tenure band; all six cells reconcile to 10,000 customers and 2,037 churners.
+
+| Activity status | Tenure group | Customers | Churners | Churn rate | Share of all churners |
+|---|---|---:|---:|---:|---:|
+| Inactive | New (0-3) | 1,633 | 457 | 27.99% | 22.43% |
+| Inactive | Mid-term (4-6) | 1,463 | 394 | 26.93% | 19.34% |
+| Inactive | Long-term (7-10) | 1,753 | 451 | 25.73% | 22.14% |
+| Active | New (0-3) | 1,872 | 284 | 15.17% | 13.94% |
+| Active | Mid-term (4-6) | 1,505 | 214 | 14.22% | 10.51% |
+| Active | Long-term (7-10) | 1,774 | 237 | 13.36% | 11.63% |
+
+- Inactive customers had higher churn than active customers in every tenure band; the difference ranges from 11.51 to 12.82 percentage points. Within both activity groups, churn decreases slightly with longer tenure. These descriptive associations do not establish that activity or tenure causes the difference.
+- **Step 3 financial-profile comparison completed:** evaluated the approved balance groups and compared median estimated salary and balance for churned versus retained customers within each group. All groups reconcile to 10,000 customers and 2,037 churners.
+
+| Balance group | Customers | Churners | Churn rate | Median balance | Median estimated salary |
+|---|---:|---:|---:|---:|---:|
+| Zero balance | 3,617 | 500 | 13.82% | 0.00 | 98,618.79 |
+| Low positive balance | 3,192 | 766 | 24.00% | 100,181.98 | 101,910.58 |
+| High positive balance | 3,191 | 771 | 24.16% | 139,528.23 | 100,601.73 |
+
+| Balance group | Retained n | Churned n | Retained median salary | Churned median salary |
+|---|---:|---:|---:|---:|
+| Zero balance | 3,117 | 500 | 98,015.85 | 100,881.12 |
+| Low positive balance | 2,426 | 766 | 100,600.72 | 107,744.80 |
+| High positive balance | 2,420 | 771 | 100,754.45 | 99,347.80 |
+
+- Churn rates are similar in the two positive-balance groups (24.00%-24.16%) and lower among zero-balance customers (13.82%). High-positive-balance customers are 31.91% of the dataset and account for 37.85% of churners (771 of 2,037).
+- Median salary differences between churned and retained customers change direction across the balance groups, so this comparison does not show a consistent salary pattern. Balance and estimated salary are descriptive financial indicators, not direct measures of customer profitability or revenue; results are associations, not causes.
+
+## Step 3 synthesis: findings and recommendations
+
+### Evidence-based findings
+
+- Germany has a 32.44% churn rate (814/2,509), higher than France (16.15%) and Spain (16.67%). The 46-59 group has the highest rate in every geography; the Germany × 46-59 cell is 67.28% (331/492). This pattern merits investigation, not an assumption about why customers leave.
+- Inactivity has a consistent association with churn: 26.85% among inactive customers versus 14.27% among active customers. This gap remains in each tenure group. Marginal tenure rates are much closer (19.51%-21.14%), so tenure alone is a weaker descriptive signal here.
+- Churn rates for positive-balance customers are about 24%, versus 13.82% for zero-balance customers. However, balance and estimated salary do not establish profitability or lifetime value, and salary differences between churned and retained customers are inconsistent across balance groups.
+- The high churn rates for customers with three products (82.71%, n=266) and four products (100%, n=60) need validation and cautious treatment because these groups are small. The 60+ age group is also smaller (n=526).
+
+### Recommended follow-up
+
+1. For the sample analysis, prioritize a diagnostic review of the Germany and age 46-59 patterns, including the intersection, using customer feedback and service/product journey evidence before proposing causes.
+2. Investigate inactivity as a possible early-warning signal. If real operational data becomes available, test supportive, opt-in engagement interventions against a comparison group and measure incremental retention rather than assuming activity itself prevents churn.
+3. Before prioritizing positive-balance customers as "high value," validate actual relationship revenue, costs, and customer value measures. Do not use balance or estimated salary as a substitute.
+4. Validate the definitions and stability of three- and four-product groups before drawing conclusions from their rates.
+5. Treat age, gender, and geography results as aggregate descriptive findings, not as sole criteria for restrictive or differential customer treatment. Check fairness and outcomes before any operational use.
+
+### Limitations
+
+- The user confirmed this is sample data, not actual customer data; findings and recommendations are illustrative and cannot be generalized to a real bank without validation.
+- The data is observational and has no useful time variation (`Year` is constant); these comparisons cannot establish causes, churn sequence, or trends.
+- Segment comparisons do not adjust for overlapping factors, so observed differences may reflect other customer or product characteristics.
+- Estimated salary and account balance are not measures of bank revenue, profitability, or customer lifetime value.
+- Small subgroups, especially customers with four products and the 60+ age band, make extreme rates less stable.
+
+## Step 3 charts
+
+- Added `create_churn_charts.py` to reproducibly generate four PNG charts from the prepared dataset.
+- Generated charts in `reports/figures/`: geography churn rate, age-by-geography churn heatmap, activity-by-tenure churn rates, and balance-group churn rates.
+- Each chart shows counts alongside rates; applicable charts also show the 20.37% overall churn baseline. Labels clarify that counts are churners / customers and that the comparisons are descriptive.
+- The script validates expected dataset size and churner count, and checks that every chart's grouped totals reconcile before saving.
+- Ran the script successfully and visually reviewed all four generated images.
+- Reproduce with `.\.venv\Scripts\python.exe create_churn_charts.py`.
+- Added `project-report.md`, `generate_project_report.py`, and `reports/project-report.pdf` to document Steps 1–3 and create a repeatable, styled PDF. The report contains the prior audit, segment definitions, all Step 3 result tables, recommendations, limitations, and the four charts.
+- Reworked `README.md` to show status, key findings, segment definitions, reproduction commands, report links, and all four analytical figures. It explicitly notes that dashboard UI screenshots are pending the dashboard phase.
+- Added `mistune==3.4.0` as a direct requirement for Markdown-to-HTML report rendering; the PDF script uses the installed Edge/Chrome headless print-to-PDF workflow.
+- Verification passed: `py_compile` for both Python scripts, `pip check`, `git diff --check`, successful PDF generation, PDF signature check, 10-page count, and four embedded chart images. The PDF was visually inspected in the browser.
 
 ## Current status and next step
 
 **Step 1 — Setup and data audit: complete.**
 **Step 2 — Prepare analysis data and define segments: complete.**
+**Step 3 — Segment comparisons, synthesis, and charts: complete.**
 
-Next, proceed to Step 3: compare churn rates and counts across the approved segments and other required dimensions. Keep both rate and sample count visible; do not infer causation from group differences.
+Next, build the Streamlit dashboard modules from the validated analysis and charts, ensuring filtered rates and counts reconcile to the same source data.
