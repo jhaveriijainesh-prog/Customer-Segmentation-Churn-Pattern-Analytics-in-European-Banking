@@ -213,6 +213,7 @@ The CSV contains 10,000 rows and 14 columns. The initial and repeat audits found
 - The initial bare-mode `AppTest` call exceeded its default 3-second timeout while loading the dashboard; re-running with a 20-second timeout passed. Streamlit emitted its bare-mode missing-`ScriptRunContext` warning. Browser QA rendered all three tabs without an app exception; the chart renderer emitted Vega scale-binding warnings.
 - Stopped the temporary QA Streamlit server by its specific process IDs and verified no matching server remained. Its launcher logged `ConnectionResetError` / `WinError 10054` callbacks while browser connections closed during shutdown.
 - `pip check` found no broken requirements; the regenerated PDF has a valid signature and 15 pages; `git diff --check` passes.
+- Published dashboard implementation, three screenshots, README, detailed report, and PDF as commit `b647720` (`feat: add interactive churn dashboard`); push to `origin/work/churn-analysis` succeeded. This final publication note and refreshed PDF are being saved in a follow-up documentation update.
 
 ### Step 4 status and next work
 
