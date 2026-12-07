@@ -312,7 +312,7 @@ These are screenshots of the running dashboard, distinct from the static Step 3 
 
 Step 4 is complete: the interactive dashboard uses the same prepared data and documented segments as the prior analysis, its filtered metrics reconcile with the known dataset totals, and the README and PDF include dashboard-specific screenshots. No sample customer-level processed dataset was added to Git.
 
-The dashboard, screenshots, README, detailed report, and PDF were committed as `b647720` (`feat: add interactive churn dashboard`) and pushed successfully to `origin/work/churn-analysis`. This publication note and its refreshed PDF are recorded in a follow-up documentation update.
+The dashboard, screenshots, README, detailed report, and PDF were committed as `b647720` (`feat: add interactive churn dashboard`) and pushed successfully to `origin/work/churn-analysis`. This publication note and its refreshed PDF were committed and pushed in a follow-up documentation update.
 
 ## 9. Next work
 
