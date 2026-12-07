@@ -349,3 +349,9 @@ The research paper, its PDF, generator support, project documentation, and refre
 1. Prepare the required 200–300-word executive summary for government stakeholders.
 2. Complete a final review of the project guide's deliverables, cross-check all numbers and references, and verify reproducibility and file links.
 3. Keep churn prediction deferred unless all required deliverables are complete and time permits.
+
+## 11. External-facing README refinement
+
+- Reworked `README.md` as a project-focused introduction suitable for external review. It now emphasizes the analysis scope, sample-data caveat, key findings, dashboard screenshots, visualizations, methodology, reproducibility, outputs, and limitations.
+- Removed the project-phase status table, next-work notes, and links to the execution plan and internal handoff log. Kept links to the research paper and detailed analysis report as project deliverables.
+- Verified that all local README links and image paths resolve and that `git diff --check` passes.

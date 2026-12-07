@@ -1,41 +1,30 @@
 # Customer Segmentation & Churn Pattern Analytics in European Banking
 
-Descriptive churn analysis using a sample banking dataset. The work covers data validation, reproducible customer segmentation, churn comparisons, recommendations, analysis charts, and an interactive Streamlit dashboard.
+An exploratory analysis of customer churn in a supplied European banking sample. The project validates and segments the data, compares churn rates across customer groups, and presents the findings in a research paper and interactive dashboard.
 
-> **Data note:** This is sample data, not actual bank-customer data. Findings are illustrative and must not be used to make operational decisions about real customers.
+> **Data scope:** The dataset contains 10,000 sample records; its source and sampling frame are not documented. Findings describe this file only and are not verified results for a real bank or suitable for customer-level decisions.
 
-## Project status
+## Project overview
 
-| Phase | Status |
-|---|---|
-| Project understanding and planning | Complete |
-| Step 1 — Environment setup and data audit | Complete |
-| Step 2 — Data preparation and segment definitions | Complete |
-| Step 3 — Churn analysis, recommendations, and charts | Complete |
-| Step 4 — Streamlit dashboard | Complete |
-| Step 5 — Research paper | Complete |
-| Executive summary and final review | Planned |
+- Validates the supplied data and creates reproducible age, credit-score, tenure, and balance segments.
+- Compares churn counts and within-group rates across geography, age, gender, credit score, tenure, balance, product count, credit-card ownership, and activity.
+- Examines selected joint comparisons, including geography by age and activity by tenure.
+- Provides static analysis charts and a Streamlit dashboard with shared filters and three views: overview, segment analysis, and financial profile.
+- Documents the methods, findings, recommendations, and limitations in a research paper.
 
 ## Key findings
 
-- Overall churn is **20.37%** (2,037 of 10,000 customers).
-- Germany has a **32.44%** churn rate (814 of 2,509), compared with 16.15% in France and 16.67% in Spain.
-- Ages 46–59 have the highest overall rate (**51.10%**, 810 of 1,585). The Germany × 46–59 group is **67.28%** (331 of 492).
-- Inactive customers have a **26.85%** rate, versus **14.27%** for active customers.
-- Positive-balance groups are near 24%; balance and estimated salary are not direct measures of customer profitability.
+- Overall recorded churn is **20.37%** (2,037 of 10,000 records).
+- Germany has a **32.44%** rate (814 of 2,509), compared with 16.15% in France and 16.67% in Spain.
+- Ages 46–59 have the highest marginal age-group rate (**51.10%**, 810 of 1,585). The Germany-by-age-46–59 group is **67.28%** (331 of 492).
+- Inactive records have a **26.85%** rate, compared with **14.27%** for active records.
+- Positive-balance groups are near 24%; balance and estimated salary do not measure profitability or customer lifetime value.
 
-These are descriptive associations, not causes. Small subgroups and overlapping customer characteristics require cautious interpretation. See the [full project report](project-report.md) for all segment tables, limitations, and recommendations.
+These are descriptive, unadjusted associations. They do not establish causes or account for overlapping characteristics. See the [research paper](research-paper.md) for the full analysis and discussion.
 
-## Research paper
+## Dashboard
 
-The paper presents the exploratory analysis, segment and cross-segment results, recommendations, and limitations. The supplied guide specifies the executive-summary length but does not state a paper length or formal citation rubric; the paper therefore uses a standard descriptive structure and transparent author-date citations.
-
-- [Research paper (Markdown)](research-paper.md)
-- [Research paper (PDF)](reports/research-paper.pdf)
-
-## Dashboard screenshots
-
-These are screenshots of the running Streamlit interface, separate from the analysis figures below. Sidebar filters apply across all three tabs; the screenshot captures the main view with the sidebar collapsed.
+The dashboard offers an overview, segment comparisons, and financial-profile views. The screenshots below show the application interface; they are separate from the static analysis figures.
 
 ### Overview
 
@@ -51,7 +40,7 @@ These are screenshots of the running Streamlit interface, separate from the anal
 
 ## Analysis visualizations
 
-The static figures below show churn rates together with the underlying counts. They complement the dashboard screenshots and are not captures of the application interface.
+The static figures show churn rates together with underlying counts.
 
 ### Geography
 
@@ -69,57 +58,9 @@ The static figures below show churn rates together with the underlying counts. T
 
 ![Churn rate by balance group](reports/figures/04_churn_by_balance_group.png)
 
-## Reproduce the analysis
+## Methodology
 
-Use PowerShell from the repository root. Python 3.14 was used for the current environment.
-
-```powershell
-# Create/activate an environment if needed
-py -3.14 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-
-# Validate and prepare the analysis dataset
-python prepare_data.py
-
-# Generate the Step 3 charts
-python create_churn_charts.py
-
-# Launch the Step 4 dashboard
-python -m streamlit run app.py
-
-# Generate the research-paper PDF
-python generate_project_report.py --source research-paper.md --output reports/research-paper.pdf
-
-# Rebuild the Markdown/PDF project report
-python generate_project_report.py
-```
-
-PDF generation uses the pinned `mistune` dependency and a locally installed Microsoft Edge or Chrome browser in headless print-to-PDF mode.
-
-The generated customer-level dataset is saved to `data/processed/european_bank_segmented.csv`; that folder is intentionally git-ignored. The four PNG charts are saved in `reports/figures/`.
-
-## Repository map
-
-| Path | Purpose |
-|---|---|
-| `European_Bank.csv` | Original sample dataset; retained unchanged |
-| `European_Banking_Churn_Project_Guide.md` | Project requirements and analytical objectives |
-| `execution-plan.md` | Schedule and planned phases |
-| `data-audit.md` | Structural and value validation notes |
-| `prepare_data.py` | Validates source data and assigns the approved segments |
-| `segmentation-summary.md` | Segment definitions, counts, and boundary checks |
-| `create_churn_charts.py` | Reproducible chart generation and total checks |
-| `app.py` | Interactive Streamlit dashboard and shared filters |
-| `research-paper.md` | EDA research paper with findings, recommendations, and limitations |
-| `reports/figures/` | Generated Step 3 chart images |
-| `reports/screenshots/` | Verified screenshots of the three dashboard tabs |
-| `reports/research-paper.pdf` | Formatted research-paper PDF with analysis figures |
-| `project-report.md` | Detailed project history, results, and decisions |
-| `reports/project-report.pdf` | Formatted report with analysis figures and dashboard screenshots |
-| `project-memory.md` | Ongoing project handoff and detailed progress log |
-
-## Approved segment definitions
+Churn rate is calculated as the number of records marked exited in a group divided by the total records in that group. Counts are shown with rates so group sizes remain visible. The analysis is descriptive and does not fit a predictive or causal model.
 
 | Dimension | Groups |
 |---|---|
@@ -128,25 +69,57 @@ The generated customer-level dataset is saved to `data/processed/european_bank_s
 | Tenure | New: 0–3 years; mid-term: 4–6; long-term: 7–10 |
 | Balance | Zero; low positive: >0 through 119,839.69; high positive: >119,839.69 |
 
-The cutoffs were selected without using the churn outcome. `CustomerId` is retained only as a record key; `Surname` and the constant `Year` are excluded from analytical comparisons.
+Segment cutoffs were selected without using the churn outcome. `CustomerId` is used only as a record key. `Surname` and the constant `Year` field are excluded from analytical comparisons.
 
-## Report and project notes
+## Reproduce the analysis
 
-- [Detailed Markdown report](project-report.md)
-- [PDF report](reports/project-report.pdf)
-- [Data audit](data-audit.md)
-- [Segmentation summary](segmentation-summary.md)
-- [Project execution plan](execution-plan.md)
-- [Project progress and handoff log](project-memory.md)
+The workflow was validated with Python 3.14. Run these commands from the repository root in PowerShell:
 
-## Interpretation and limitations
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 
-- Group rates describe this dataset; they do not establish that a demographic, location, balance, or activity status causes churn.
-- The source has no useful time variation (`Year` is 2025 for every row), and the comparisons do not adjust for overlapping factors.
-- Estimated salary and account balance are not bank revenue, profitability, or customer lifetime value.
-- The three- and four-product groups are small (266 and 60 customers); their high rates are especially uncertain.
-- Recommendations are hypotheses for further investigation using suitable real operational data and controlled evaluation—not customer targeting instructions.
+# Validate the source data and create the segmented dataset
+python prepare_data.py
 
-## Next work
+# Generate the analysis charts
+python create_churn_charts.py
 
-Prepare the required 200–300-word executive summary, then complete the final review against the project guide. Churn prediction remains optional and deferred until required deliverables are complete.
+# Run the interactive dashboard
+python -m streamlit run app.py
+
+# Generate the research-paper PDF
+python generate_project_report.py --source research-paper.md --output reports/research-paper.pdf
+
+# Generate the detailed project-report PDF
+python generate_project_report.py
+```
+
+PDF generation requires Microsoft Edge or Google Chrome installed locally. The processed customer-level dataset is written to `data/processed/european_bank_segmented.csv`; that generated directory is git-ignored. Static charts are written to `reports/figures/`.
+
+## Project files
+
+| Path | Description |
+|---|---|
+| `European_Bank.csv` | Supplied sample dataset (retained unchanged) |
+| `prepare_data.py` | Data validation and segment creation |
+| `create_churn_charts.py` | Reproducible chart generation and total checks |
+| `app.py` | Interactive Streamlit dashboard |
+| `research-paper.md` | Research paper with results, recommendations, and limitations |
+| `reports/research-paper.pdf` | Formatted research-paper PDF |
+| `reports/figures/` | Static analysis charts |
+| `reports/screenshots/` | Dashboard screenshots |
+| `data-audit.md` | Data validation details |
+| `segmentation-summary.md` | Segment definitions and counts |
+| `project-report.md` | Detailed analysis report |
+| `reports/project-report.pdf` | Formatted detailed project report |
+
+## Limitations
+
+- Results describe the supplied sample only; provenance and sampling frame are undocumented.
+- Group rates are unadjusted and do not establish that a characteristic causes churn.
+- The `Year` field has no useful variation, so the data does not support a churn timeline or time-to-event analysis.
+- Account balance and estimated salary are not measures of bank revenue, profitability, or customer lifetime value.
+- The three- and four-product groups contain 266 and 60 records, respectively; their high observed rates should be interpreted cautiously.
+- Recommendations are hypotheses for further investigation using suitable operational data, not customer-targeting instructions.

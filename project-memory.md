@@ -257,3 +257,9 @@ At the end of Step 4, the research paper was next. It is now complete; see the S
 **Steps 1–5 — Complete.**
 
 Next, prepare the required 200–300-word executive summary and complete the final review against the project guide. Keep churn prediction deferred until the required deliverables are complete.
+
+## README presentation update — 7 December 2026
+
+- Reworked `README.md` for external, HR-facing review: it focuses on the project purpose, dataset scope, findings, dashboard and analysis visuals, methodology, reproduction instructions, outputs, and limitations.
+- Removed the phase-status table, next-work notes, execution-plan link, and internal handoff-log link. Kept project deliverables and analytical context.
+- Verified all local README links and image paths and passed `git diff --check`.
