@@ -5,6 +5,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from prepare_data import main as prepare_data
+
 
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "processed" / "european_bank_segmented.csv"
@@ -40,10 +42,7 @@ GROUP_ORDERS = {
 @st.cache_data(show_spinner=False)
 def load_data() -> pd.DataFrame:
     if not DATA_PATH.is_file():
-        raise FileNotFoundError(
-            "Prepared data is missing. Run "
-            r".\.venv\Scripts\python.exe prepare_data.py"
-        )
+        prepare_data()
 
     data = pd.read_csv(DATA_PATH)
     required_columns = {

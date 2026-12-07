@@ -98,6 +98,16 @@ python generate_project_report.py
 
 PDF generation requires Microsoft Edge or Google Chrome installed locally. The processed customer-level dataset is written to `data/processed/european_bank_segmented.csv`; that generated directory is git-ignored. Static charts are written to `reports/figures/`.
 
+## Deploy the dashboard
+
+The app creates the processed dataset from the tracked `European_Bank.csv` the first time it starts, so the generated customer-level file does not need to be committed. To publish with Streamlit Community Cloud:
+
+1. Push the project branch to GitHub.
+2. In Streamlit Community Cloud, create an app from this repository and select the `work/churn-analysis` branch and `app.py` as the main file.
+3. Deploy the app and open its URL to confirm the dashboard loads before sharing the link.
+
+Check the app's visibility and confirm the source data is permitted for external hosting before deployment. The dashboard displays aggregate summaries, not customer-level rows.
+
 ## Project files
 
 | Path | Description |

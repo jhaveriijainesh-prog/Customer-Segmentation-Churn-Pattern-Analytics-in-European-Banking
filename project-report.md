@@ -78,6 +78,8 @@ The Streamlit dashboard presents aggregate summaries in three views:
 
 Shared filters update the displayed cohort. The dashboard reports aggregate counts and rates; it does not display customer identifiers or row-level records.
 
+If the generated dataset is absent, the app runs the existing validation and preparation workflow from the tracked source CSV on startup. The generated customer-level file remains in the git-ignored `data/processed/` directory, so deployment does not require committing a second copy of row-level data. The repository README documents the Streamlit Community Cloud setup; verify data-sharing permissions and app visibility before publishing.
+
 ![Dashboard overview](reports/screenshots/dashboard-overview.png)
 
 ![Dashboard segment analysis](reports/screenshots/dashboard-segment-analysis.png)
@@ -121,7 +123,7 @@ python generate_project_report.py --source research-paper.md --output reports/re
 python generate_project_report.py --source executive-summary.md --output reports/executive-summary.pdf
 ```
 
-PDF generation requires Microsoft Edge or Google Chrome. The processed dataset is written to the git-ignored `data/processed/` directory; charts are written to `reports/figures/`.
+PDF generation requires Microsoft Edge or Google Chrome. The processed dataset is written to the git-ignored `data/processed/` directory; the dashboard recreates it at startup when absent. Charts are written to `reports/figures/`.
 
 | Deliverable | Purpose |
 |---|---|
