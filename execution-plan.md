@@ -52,26 +52,29 @@ Complete the required descriptive analysis, Streamlit dashboard, research paper,
 **Output:** A working dashboard covering the guide’s required modules.
 
 ### Days 11–12: Write the research paper
+**Status: Complete.** The guide specifies the paper's EDA, insights, and recommendations scope but does not state a paper length or formal citation rubric. The completed manuscript uses a descriptive structure, transparent limitations, and author-date citations.
+
 1. Describe the project question, dataset, validation, and segmentation approach.
 2. Present the main analysis with relevant charts and tables.
 3. Explain findings, recommendations, and limitations without claiming causation.
 4. Review the available rubric when received and revise the paper to meet its requirements.
 
-**Output:** Research paper draft.
+**Output:** Completed Markdown research paper and reproducible PDF in `research-paper.md` and `reports/research-paper.pdf`.
 
 ### Days 13–14: Prepare the executive summary and final review
+**Status: Next.**
+
 1. Write the stakeholder-facing executive summary in 200–300 words.
 2. Check that the summary matches the analysis and avoids unsupported claims.
 3. Test dashboard navigation, filters, labels, and calculations.
 4. Proofread all deliverables, check file paths and reproducibility, and make a final submission checklist.
 
-**Output:** Final dashboard, research paper, and 200–300-word executive summary.
+**Output:** Final dashboard and research paper, 200–300-word executive summary, and completed final-review checklist.
 
 ## Later optional task
 If the core deliverables are complete and time permits, add churn prediction as a separate follow-up. It is not required for the initial project scope.
 
 ## Pending confirmations
 - Exact January 2027 submission date.
-- Course rubric and any report-format requirements.
-- Final credit-score and tenure segment boundaries, after inspecting the dataset.
-- Whether the formal research paper has a specified length (the confirmed 200–300-word length applies to the executive summary).
+- Any external course-specific rubric or report-format requirements not stated in the supplied guide.
+- Whether an external course-specific paper length applies; the supplied guide does not specify one.

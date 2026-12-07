@@ -7,7 +7,7 @@ This is the ongoing project handoff log. Update it at the end of each project st
 - **Title:** Customer Segmentation & Churn Pattern Analytics in European Banking
 - **Goal:** Analyze customer churn across geography, age, tenure, activity, products, and financial profile; communicate useful findings for retention planning.
 - **Initial scope:** Descriptive analysis, segmentation, Streamlit dashboard, research paper, and executive summary. Churn prediction is optional and deferred until the required work is complete.
-- **Executive summary:** Confirmed length is 200–300 words. The research-paper length and submission rubric are pending.
+- **Executive summary:** Confirmed length is 200–300 words. The research paper is complete; the project guide does not state its length or a formal citation rubric, so confirm any course-specific requirements if they become available.
 - **Timeline:** The desired working target is two weeks from November 29, 2026 (December 13, 2026). The formal deadline was described as January 2027; exact date is unknown.
 
 ## Project files
@@ -27,6 +27,8 @@ This is the ongoing project handoff log. Update it at the end of each project st
 - [README with findings, figures, and dashboard screenshots](./README.md)
 - [Interactive dashboard](./app.py)
 - [Dashboard screenshots](./reports/screenshots/)
+- [Research paper (Markdown)](./research-paper.md)
+- [Research paper (PDF)](./reports/research-paper.pdf)
 
 The project PDF is also in the repository.
 
@@ -134,7 +136,7 @@ The CSV contains 10,000 rows and 14 columns. The initial and repeat audits found
 | Active | Mid-term (4-6) | 1,505 | 214 | 14.22% | 10.51% |
 | Active | Long-term (7-10) | 1,774 | 237 | 13.36% | 11.63% |
 
-- Inactive customers had higher churn than active customers in every tenure band; the difference ranges from 11.51 to 12.82 percentage points. Within both activity groups, churn decreases slightly with longer tenure. These descriptive associations do not establish that activity or tenure causes the difference.
+- Inactive customers had higher churn than active customers in every tenure band; the difference ranges from 12.37 to 12.82 percentage points. Within both activity groups, churn decreases slightly with longer tenure. These descriptive associations do not establish that activity or tenure causes the difference.
 - **Step 3 financial-profile comparison completed:** evaluated the approved balance groups and compared median estimated salary and balance for churned versus retained customers within each group. All groups reconcile to 10,000 customers and 2,037 churners.
 
 | Balance group | Customers | Churners | Churn rate | Median balance | Median estimated salary |
@@ -215,7 +217,7 @@ The CSV contains 10,000 rows and 14 columns. The initial and repeat audits found
 - `pip check` found no broken requirements; the regenerated PDF has a valid signature and 15 pages; `git diff --check` passes.
 - Published dashboard implementation, three screenshots, README, detailed report, and PDF as commit `b647720` (`feat: add interactive churn dashboard`); push to `origin/work/churn-analysis` succeeded. The publication details and refreshed PDF were committed and pushed in a follow-up documentation update.
 
-### Step 4 status and next work
+### Status after Step 4
 
 **Step 1 — Setup and data audit: complete.**
 
@@ -225,4 +227,32 @@ The CSV contains 10,000 rows and 14 columns. The initial and repeat audits found
 
 **Step 4 — Interactive Streamlit dashboard: complete.**
 
-Next, confirm the research-paper length and rubric from the project guide, then draft the paper and the required 200–300-word executive summary. Keep churn prediction deferred until required deliverables are complete.
+At the end of Step 4, the research paper was next. It is now complete; see the Step 5 record below.
+
+## Step 5 research-paper log — 7 December 2026
+
+### Requirements and decisions
+
+- Reviewed the project guide's research-paper deliverable: EDA, insights, and recommendations. The guide specifies no paper length or formal citation style; the 200–300-word constraint belongs to the executive summary.
+- Completed a full descriptive manuscript using author-date citations and clear data provenance, causal, and financial-value limitations rather than inventing a paper-length requirement.
+- Verified the bibliographic record and DOI for Van den Poel and Lariviere (2004), a longitudinal financial-services attrition study, and used it only to contextualize the methodological difference from this sample's unadjusted descriptive comparisons.
+
+### Analysis and manuscript
+
+- Recomputed marginal segment, geography-by-age, activity-by-tenure, balance-group, and salary-by-exit tables from the prepared dataset. All totals reconcile to 10,000 customers and 2,037 exited records.
+- Corrected the inactive-versus-active rate difference within tenure bands from the previous log's 11.51–12.82 percentage-point range to 12.37–12.82 based on the displayed group rates.
+- Created `research-paper.md` with an abstract, research questions, literature context, data and methods, complete marginal table, joint and financial tables, four analysis figures, discussion, recommendations, limitations, reproducibility information, and references.
+- No revenue, cost-to-serve, or customer-lifetime-value variable exists; the paper does not claim to quantify financial exposure or identify actual high-value customers.
+
+### PDF generation and validation
+
+- Extended `generate_project_report.py` with optional `--source` and `--output` arguments while preserving its existing defaults, enabling reproducible generation of the research-paper PDF.
+- Added `reports/research-paper.pdf`; refreshed the project report and project-report PDF, README, execution plan, and progress log.
+- The manuscript body is 2,583 words, excluding references and including table contents. The research-paper PDF is 9 pages with 4 embedded figures; the refreshed project-report PDF is 16 pages with 7 embedded images.
+- Validation passed: generator compilation and CLI help, custom-source and default PDF generation, PDF signatures and page/image counts, browser visual review, `pip check`, and `git diff --check`. Commit and push identifiers will be recorded after publication.
+
+### Current status and next work
+
+**Steps 1–5 — Complete.**
+
+Next, prepare the required 200–300-word executive summary and complete the final review against the project guide. Keep churn prediction deferred until the required deliverables are complete.

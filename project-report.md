@@ -4,7 +4,7 @@
 
 **Report date:** 7 December 2026
 
-**Project status:** Steps 1–4 complete; research paper and executive summary remain
+**Project status:** Steps 1–5 complete; executive summary and final review remain
 
 **Working branch:** `work/churn-analysis`
 
@@ -12,7 +12,7 @@
 
 ## 1. Executive overview
 
-This project prepares and analyzes a 10,000-row sample banking dataset to understand how customer churn varies across geography, age, gender, credit score, tenure, balance, number of products, credit-card ownership, and activity status. Work to date includes an initial audit, documented segment rules, a reusable data-preparation script, validated churn tables, deeper cross-segment comparisons, evidence-based follow-up recommendations, four reproducible charts, and a three-tab Streamlit dashboard with shared cohort filters.
+This project prepares and analyzes a 10,000-row sample banking dataset to understand how customer churn varies across geography, age, gender, credit score, tenure, balance, number of products, credit-card ownership, and activity status. Work to date includes an initial audit, documented segment rules, a reusable data-preparation script, validated churn tables, deeper cross-segment comparisons, evidence-based follow-up recommendations, four reproducible charts, a three-tab Streamlit dashboard with shared cohort filters, and a descriptive EDA research paper.
 
 There are 2,037 churners and 7,963 retained customers, for an overall churn rate of **20.37%**. The most notable descriptive patterns are a higher churn rate in Germany (32.44%), in the 46–59 age group (51.10%), and among inactive customers (26.85% versus 14.27% among active customers). Within every geography, the 46–59 group has the highest rate; Germany’s 46–59 cell is 67.28% (331 of 492).
 
@@ -185,7 +185,7 @@ The 46–59 age group has the highest rate in all three geographies. Germany is 
 | Active | Mid-term (4–6) | 1,505 | 214 | 14.22% | 10.51% |
 | Active | Long-term (7–10) | 1,774 | 237 | 13.36% | 11.63% |
 
-Inactive-customer rates exceed active-customer rates in every tenure band by 11.51–12.82 percentage points. Within both activity groups, churn decreases slightly with longer tenure. These comparisons do not show whether activity or tenure causes the differences.
+Inactive-customer rates exceed active-customer rates in every tenure band by 12.37–12.82 percentage points. Within both activity groups, churn decreases slightly with longer tenure. These comparisons do not show whether activity or tenure causes the differences.
 
 ### 5.5 Financial-profile comparison
 
@@ -240,7 +240,7 @@ Reproduce the prepared data and charts in PowerShell:
 
 The figures were generated successfully, visually reviewed, and the script was compiled and rerun successfully. The chart-validation command checked all segment totals. The generated processed CSV is local and git-ignored; the source CSV remains unchanged.
 
-`generate_project_report.py` renders this Markdown through the pinned `mistune` dependency and a locally installed Microsoft Edge or Chrome headless browser. It validates that the resulting file has a PDF signature and a reasonable size. The current PDF rendered as 10 pages and contains all four embedded charts.
+`generate_project_report.py` renders this Markdown through the pinned `mistune` dependency and a locally installed Microsoft Edge or Chrome headless browser. At the end of Step 3, the report PDF rendered as 10 pages and contained the four analysis charts; Step 4 added three dashboard screenshots and expanded it to 15 pages. The generator now also accepts source and output arguments for the separate research-paper PDF.
 
 ## 6. Notebook issue and cleanup
 
@@ -314,9 +314,38 @@ Step 4 is complete: the interactive dashboard uses the same prepared data and do
 
 The dashboard, screenshots, README, detailed report, and PDF were committed as `b647720` (`feat: add interactive churn dashboard`) and pushed successfully to `origin/work/churn-analysis`. This publication note and its refreshed PDF were committed and pushed in a follow-up documentation update.
 
-## 9. Next work
+## 9. Step 5: Research paper
 
-1. Prepare the research paper after confirming its required length and submission rubric from the project guide.
-2. Draft the required 200–300-word executive summary.
-3. Complete the final review of the project guide's deliverables and update this report, the PDF, README, and project log as the remaining work proceeds.
-4. Keep churn prediction deferred unless all required deliverables are complete and time permits.
+**Status: complete.** The paper is available as [research-paper.md](research-paper.md) and [research-paper.pdf](reports/research-paper.pdf).
+
+### 9.1 Requirements and scope
+
+- Reviewed the project guide and confirmed that the research paper should cover EDA, insights, and recommendations. The guide specifies no paper length or formal citation style; the 200–300-word requirement applies to the executive summary only.
+- Completed the paper in one deliverable pass using a standard descriptive-research structure. The paper does not invent a paper-length requirement and records the unknown dataset provenance, sampling frame, and license.
+- Kept the claims scoped to the supplied sample. The manuscript distinguishes observed segment rates from adjusted risk, causation, prediction, and business value.
+
+### 9.2 Evidence and manuscript contents
+
+- Recomputed all marginal group counts, churn rates, and churner shares from `data/processed/european_bank_segmented.csv`; verified 10,000 total customers and 2,037 exited records.
+- Recomputed the 12 geography-by-age and 6 activity-by-tenure cells and the balance-group and churn-status median tables. This confirmed that the inactive-versus-active rate difference within tenure bands is 12.37–12.82 percentage points; the prior Step 3 log's lower bound of 11.51 was corrected to 12.37.
+- Included an abstract, research questions, literature context, data and methods, complete marginal-segment table, cross-segment tables, financial-profile tables, four analysis figures, discussion, recommendations, limitations, reproducibility notes, and references.
+- Verified the bibliographic details for Van den Poel and Lariviere's 2004 financial-services attrition study and cited its DOI as context for the distinction between longitudinal time-to-event analysis and this sample's unadjusted descriptive comparisons.
+- Explicitly noted that balance and estimated salary do not measure profitability, revenue, or lifetime value; the dataset cannot quantify financial exposure from churn.
+
+### 9.3 PDF generation and validation
+
+- Extended `generate_project_report.py` with optional `--source` and `--output` arguments while retaining the existing defaults. This supports repeatable PDF generation for both the project report and research paper.
+- Generated `reports/research-paper.pdf` from `research-paper.md` and regenerated `reports/project-report.pdf`.
+- The manuscript body is 2,583 words, excluding references and including table contents. The research-paper PDF has 9 pages and 4 embedded analysis figures; the refreshed project-report PDF has 16 pages and 7 embedded images.
+- Validated Python compilation, CLI help, both PDF-generation paths, PDF signatures, page and embedded-image counts, and a browser visual review of the paper's title, abstract, and data-use warning. `pip check` and `git diff --check` also passed.
+- Updated the README, execution plan, project report, and project-memory log to mark Step 5 complete and identify the executive summary and final review as the remaining work.
+
+### 9.4 Publication
+
+The research paper, its PDF, generator support, project documentation, and refreshed project-report PDF are committed and pushed on `work/churn-analysis`. The final commit identifiers and verification results are recorded in the handoff log after publication.
+
+## 10. Next work
+
+1. Prepare the required 200–300-word executive summary for government stakeholders.
+2. Complete a final review of the project guide's deliverables, cross-check all numbers and references, and verify reproducibility and file links.
+3. Keep churn prediction deferred unless all required deliverables are complete and time permits.

@@ -13,7 +13,8 @@ Descriptive churn analysis using a sample banking dataset. The work covers data 
 | Step 2 — Data preparation and segment definitions | Complete |
 | Step 3 — Churn analysis, recommendations, and charts | Complete |
 | Step 4 — Streamlit dashboard | Complete |
-| Research paper and executive summary | Planned |
+| Step 5 — Research paper | Complete |
+| Executive summary and final review | Planned |
 
 ## Key findings
 
@@ -24,6 +25,13 @@ Descriptive churn analysis using a sample banking dataset. The work covers data 
 - Positive-balance groups are near 24%; balance and estimated salary are not direct measures of customer profitability.
 
 These are descriptive associations, not causes. Small subgroups and overlapping customer characteristics require cautious interpretation. See the [full project report](project-report.md) for all segment tables, limitations, and recommendations.
+
+## Research paper
+
+The paper presents the exploratory analysis, segment and cross-segment results, recommendations, and limitations. The supplied guide specifies the executive-summary length but does not state a paper length or formal citation rubric; the paper therefore uses a standard descriptive structure and transparent author-date citations.
+
+- [Research paper (Markdown)](research-paper.md)
+- [Research paper (PDF)](reports/research-paper.pdf)
 
 ## Dashboard screenshots
 
@@ -80,6 +88,9 @@ python create_churn_charts.py
 # Launch the Step 4 dashboard
 python -m streamlit run app.py
 
+# Generate the research-paper PDF
+python generate_project_report.py --source research-paper.md --output reports/research-paper.pdf
+
 # Rebuild the Markdown/PDF project report
 python generate_project_report.py
 ```
@@ -100,8 +111,10 @@ The generated customer-level dataset is saved to `data/processed/european_bank_s
 | `segmentation-summary.md` | Segment definitions, counts, and boundary checks |
 | `create_churn_charts.py` | Reproducible chart generation and total checks |
 | `app.py` | Interactive Streamlit dashboard and shared filters |
+| `research-paper.md` | EDA research paper with findings, recommendations, and limitations |
 | `reports/figures/` | Generated Step 3 chart images |
 | `reports/screenshots/` | Verified screenshots of the three dashboard tabs |
+| `reports/research-paper.pdf` | Formatted research-paper PDF with analysis figures |
 | `project-report.md` | Detailed project history, results, and decisions |
 | `reports/project-report.pdf` | Formatted report with analysis figures and dashboard screenshots |
 | `project-memory.md` | Ongoing project handoff and detailed progress log |
@@ -136,4 +149,4 @@ The cutoffs were selected without using the churn outcome. `CustomerId` is retai
 
 ## Next work
 
-Prepare the research paper and the required 200–300-word executive summary. Confirm the paper's required length and submission rubric from the project guide before drafting. Churn prediction remains optional and deferred until required deliverables are complete.
+Prepare the required 200–300-word executive summary, then complete the final review against the project guide. Churn prediction remains optional and deferred until required deliverables are complete.
