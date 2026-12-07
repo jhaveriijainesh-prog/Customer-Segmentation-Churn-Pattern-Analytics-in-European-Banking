@@ -280,3 +280,4 @@ At this milestone, Steps 1–5 were complete and the executive summary and final
 - Started a temporary local dashboard server; its health endpoint returned HTTP 200. Browser navigation across tabs and the shared Germany filter worked. Stopped the server after verification.
 - No application exceptions or browser console errors were observed. AppTest emitted a bare-mode `ScriptRunContext` warning and Vega emitted non-blocking scale-binding warnings during chart rendering.
 - Final required deliverables are complete; churn prediction remains optional and deferred.
+- Published the final review as `fa2f499` (`docs: complete final project review`) to `origin/work/churn-analysis`; the publication record and refreshed report PDF are included in the follow-up update.
