@@ -92,7 +92,7 @@ python -m streamlit run app.py
 # Generate the research-paper PDF
 python generate_project_report.py --source research-paper.md --output reports/research-paper.pdf
 
-# Generate the detailed project-report PDF
+# Generate the formal project-report PDF
 python generate_project_report.py
 ```
 
@@ -103,6 +103,8 @@ PDF generation requires Microsoft Edge or Google Chrome installed locally. The p
 | Path | Description |
 |---|---|
 | `European_Bank.csv` | Supplied sample dataset (retained unchanged) |
+| `European_Banking_Churn_Project_Guide.md` | Original project brief and deliverable requirements |
+| `European_Banking_Churn_Project_Guide.pdf` | PDF copy of the project brief |
 | `prepare_data.py` | Data validation and segment creation |
 | `create_churn_charts.py` | Reproducible chart generation and total checks |
 | `app.py` | Interactive Streamlit dashboard |
@@ -114,8 +116,8 @@ PDF generation requires Microsoft Edge or Google Chrome installed locally. The p
 | `reports/screenshots/` | Dashboard screenshots |
 | `data-audit.md` | Data validation details |
 | `segmentation-summary.md` | Segment definitions and counts |
-| `project-report.md` | Detailed analysis report |
-| `reports/project-report.pdf` | Formatted detailed project report |
+| `project-report.md` | Formal report covering methods, results, dashboard, recommendations, and limitations |
+| `reports/project-report.pdf` | PDF version of the formal project report |
 
 ## Limitations
 
