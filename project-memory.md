@@ -252,11 +252,9 @@ At the end of Step 4, the research paper was next. It is now complete; see the S
 - Validation passed: generator compilation and CLI help, custom-source and default PDF generation, PDF signatures and page/image counts, browser visual review, `pip check`, local Markdown link checks, and `git diff --check`.
 - Published as `6837fff` (`docs: add churn research paper`) and pushed to `origin/work/churn-analysis` on 7 December 2026.
 
-### Current status and next work
+### Status at Step 5 completion
 
-**Steps 1–5 — Complete.**
-
-Next, prepare the required 200–300-word executive summary and complete the final review against the project guide. Keep churn prediction deferred until the required deliverables are complete.
+At this milestone, Steps 1–5 were complete and the executive summary and final review remained. Both are now complete; their work and verification are recorded in the subsequent log entries. Churn prediction remains optional and deferred.
 
 ## README presentation update — 7 December 2026
 
@@ -272,3 +270,13 @@ Next, prepare the required 200–300-word executive summary and complete the fin
 - Added recommendations on data validation, representative longitudinal analysis, customer-value measurement, and privacy/fairness safeguards.
 - Added links in the README and updated the execution plan. The summary contains 249 words; its PDF is one page.
 - Generated `reports/executive-summary.pdf`, verified the PDF signature and page count, visually reviewed it in the browser, and passed `git diff --check`.
+
+## Final review — 7 December 2026
+
+- Reran data preparation and chart generation; confirmed 10,000 records and 2,037 exits and cross-checked core reported rates against the prepared data.
+- Passed Python compilation, `pip check`, and `git diff --check`. Confirmed README/document links, summary word count, and signatures, page counts, and embedded-image counts for all three PDFs (summary 1 page, paper 9 pages/4 figures, project report 17 pages/7 images).
+- Independently cross-checked all 53 data rows across research-paper Tables 1–5.
+- Passed Streamlit AppTest for the default cohort, geography/age/activity filters, expected KPI values, all three tabs, and the empty-filter warning. No app exceptions occurred.
+- Started a temporary local dashboard server; its health endpoint returned HTTP 200. Browser navigation across tabs and the shared Germany filter worked. Stopped the server after verification.
+- No application exceptions or browser console errors were observed. AppTest emitted a bare-mode `ScriptRunContext` warning and Vega emitted non-blocking scale-binding warnings during chart rendering.
+- Final required deliverables are complete; churn prediction remains optional and deferred.

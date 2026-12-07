@@ -4,7 +4,7 @@
 
 **Report date:** 7 December 2026
 
-**Project status:** Steps 1–5 complete; executive summary and final review remain
+**Project status:** Required deliverables and final review complete
 
 **Working branch:** `work/churn-analysis`
 
@@ -344,9 +344,9 @@ The dashboard, screenshots, README, detailed report, and PDF were committed as `
 
 The research paper, its PDF, generator support, project documentation, and refreshed project-report PDF were committed as `6837fff` (`docs: add churn research paper`) and pushed successfully to `origin/work/churn-analysis` on 7 December 2026.
 
-## 10. Next work
+## 10. Final review
 
-The 200–300-word executive summary for government stakeholders is complete. Remaining work is to test dashboard navigation, filters, labels, and calculations; proofread all deliverables; verify reproducibility and file links; and prepare the final submission checklist. Churn prediction remains optional and deferred.
+The required analysis, dashboard, research paper, and 249-word stakeholder executive summary have been reviewed. The remaining project option, churn prediction, is not required for submission and remains deferred.
 
 ## 11. External-facing README refinement
 
@@ -362,3 +362,13 @@ The 200–300-word executive summary for government stakeholders is complete. Re
 - Recommended validating the data source and definitions, repeating the analysis on representative timestamped data, measuring customer value directly, and applying privacy, fairness, and controlled-evaluation safeguards.
 - Added the summary to the README and execution plan. The summary contains 249 words and its PDF is one page.
 - Generated `reports/executive-summary.pdf`; validated its PDF signature and page count and visually reviewed the rendered page in the browser. `git diff --check` passed.
+
+## 13. Final validation checklist
+
+- **Data and results:** Reran `prepare_data.py` and `create_churn_charts.py` successfully. Reconciled 10,000 records and 2,037 exits and independently checked the Germany, age 46–59, Germany-by-age, activity, and four-product results against the prepared data.
+- **Dashboard:** Python compilation and Streamlit AppTest passed without app exceptions. Verified all three tabs, default KPIs (10,000 customers, 2,037 exits, 20.37%), Germany-filter KPIs (2,509 customers, 814 exits, 32.44%), the Germany-by-age filter (492 customers, 331 exits, 67.28%), activity filtering, and the empty-selection warning. The live server health endpoint returned HTTP 200; browser checks confirmed tab navigation and shared filters. The temporary server was stopped after testing.
+- **Documents and PDFs:** Verified the 249-word executive summary and its one-page PDF, the nine-page research-paper PDF with four embedded figures, and the 17-page project-report PDF with seven embedded images. All have valid PDF signatures; the executive summary and research paper were visually checked in the browser.
+- **Links and environment:** All local links and image paths resolved across nine core Markdown documents. Python compilation, `pip check`, and `git diff --check` passed. Data preparation and chart-generation commands completed successfully.
+- **Research tables:** Independently cross-checked all 53 rows across research-paper Tables 1–5 against the prepared dataset, including counts, rates, shares, and balance/salary medians.
+- **Warnings:** No application exceptions or browser console errors were observed. Streamlit AppTest emitted its documented bare-mode `ScriptRunContext` warning, and Vega emitted non-blocking scale-binding warnings while rendering charts; the dashboard rendered and its tested interactions worked.
+- **Repository:** Generated processed data remains git-ignored; chart generation introduced no unintended tracked changes. Final publication status is recorded in the handoff log after commit and push.
