@@ -3,3 +3,4 @@ matplotlib==3.11.2
 seaborn==0.13.2
 streamlit==1.67.0
 jupyterlab==4.6.6
+mistune==3.4.0
