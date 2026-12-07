@@ -1,6 +1,6 @@
 # Customer Segmentation & Churn Pattern Analytics in European Banking
 
-An exploratory analysis of customer churn in a supplied European banking sample. The project validates and segments the data, compares churn rates across customer groups, and presents the findings in a research paper and interactive dashboard.
+An exploratory analysis of customer churn in a supplied European banking sample. The project validates and segments the data, compares churn rates across customer groups, and presents the findings in an executive summary, research paper, and interactive dashboard.
 
 > **Data scope:** The dataset contains 10,000 sample records; its source and sampling frame are not documented. Findings describe this file only and are not verified results for a real bank or suitable for customer-level decisions.
 
@@ -106,6 +106,8 @@ PDF generation requires Microsoft Edge or Google Chrome installed locally. The p
 | `prepare_data.py` | Data validation and segment creation |
 | `create_churn_charts.py` | Reproducible chart generation and total checks |
 | `app.py` | Interactive Streamlit dashboard |
+| `executive-summary.md` | Stakeholder-focused summary of the findings and recommendations |
+| `reports/executive-summary.pdf` | Formatted executive summary |
 | `research-paper.md` | Research paper with results, recommendations, and limitations |
 | `reports/research-paper.pdf` | Formatted research-paper PDF |
 | `reports/figures/` | Static analysis charts |

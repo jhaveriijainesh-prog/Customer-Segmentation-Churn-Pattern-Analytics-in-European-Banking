@@ -263,3 +263,12 @@ Next, prepare the required 200–300-word executive summary and complete the fin
 - Reworked `README.md` for external, HR-facing review: it focuses on the project purpose, dataset scope, findings, dashboard and analysis visuals, methodology, reproduction instructions, outputs, and limitations.
 - Removed the phase-status table, next-work notes, execution-plan link, and internal handoff-log link. Kept project deliverables and analytical context.
 - Verified all local README links and image paths and passed `git diff --check`.
+
+## Executive summary update — 7 December 2026
+
+- Drafted `executive-summary.md` for government stakeholders, grounded in the verified descriptive results and explicit sample limitations.
+- Included the overall churn rate, regional and age comparisons, the joint Germany-by-age 46–59 rate, the activity difference across tenure bands, and the anomalous four-product subgroup.
+- Clarified that the findings are not causal or representative, and that balance and estimated salary cannot measure revenue or customer lifetime value.
+- Added recommendations on data validation, representative longitudinal analysis, customer-value measurement, and privacy/fairness safeguards.
+- Added links in the README and updated the execution plan. The summary contains 249 words; its PDF is one page.
+- Generated `reports/executive-summary.pdf`, verified the PDF signature and page count, visually reviewed it in the browser, and passed `git diff --check`.

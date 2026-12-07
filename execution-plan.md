@@ -62,14 +62,13 @@ Complete the required descriptive analysis, Streamlit dashboard, research paper,
 **Output:** Completed Markdown research paper and reproducible PDF in `research-paper.md` and `reports/research-paper.pdf`.
 
 ### Days 13–14: Prepare the executive summary and final review
-**Status: Next.**
+**Status: Executive summary complete; final review remains.**
 
-1. Write the stakeholder-facing executive summary in 200–300 words.
-2. Check that the summary matches the analysis and avoids unsupported claims.
-3. Test dashboard navigation, filters, labels, and calculations.
-4. Proofread all deliverables, check file paths and reproducibility, and make a final submission checklist.
+1. Completed the stakeholder-facing executive summary in 200–300 words and checked it against the analysis.
+2. Test dashboard navigation, filters, labels, and calculations.
+3. Proofread all deliverables, check file paths and reproducibility, and make a final submission checklist.
 
-**Output:** Final dashboard and research paper, 200–300-word executive summary, and completed final-review checklist.
+**Output:** Final dashboard and research paper, `executive-summary.md` with `reports/executive-summary.pdf`, and completed final-review checklist.
 
 ## Later optional task
 If the core deliverables are complete and time permits, add churn prediction as a separate follow-up. It is not required for the initial project scope.

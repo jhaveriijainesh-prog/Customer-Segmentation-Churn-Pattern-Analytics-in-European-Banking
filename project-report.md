@@ -346,12 +346,19 @@ The research paper, its PDF, generator support, project documentation, and refre
 
 ## 10. Next work
 
-1. Prepare the required 200–300-word executive summary for government stakeholders.
-2. Complete a final review of the project guide's deliverables, cross-check all numbers and references, and verify reproducibility and file links.
-3. Keep churn prediction deferred unless all required deliverables are complete and time permits.
+The 200–300-word executive summary for government stakeholders is complete. Remaining work is to test dashboard navigation, filters, labels, and calculations; proofread all deliverables; verify reproducibility and file links; and prepare the final submission checklist. Churn prediction remains optional and deferred.
 
 ## 11. External-facing README refinement
 
 - Reworked `README.md` as a project-focused introduction suitable for external review. It now emphasizes the analysis scope, sample-data caveat, key findings, dashboard screenshots, visualizations, methodology, reproducibility, outputs, and limitations.
 - Removed the project-phase status table, next-work notes, and links to the execution plan and internal handoff log. Kept links to the research paper and detailed analysis report as project deliverables.
 - Verified that all local README links and image paths resolve and that `git diff --check` passes.
+
+## 12. Executive summary
+
+- Created `executive-summary.md` for the project guide's government-stakeholder audience and kept it within the specified 200–300-word range.
+- Summarized the overall, geography, age, joint geography-by-age, activity-by-tenure, and four-product findings with their denominators and sample limitations.
+- Explained that the rates are descriptive, the sample provenance is unknown, and balance and salary do not establish profitability or customer value.
+- Recommended validating the data source and definitions, repeating the analysis on representative timestamped data, measuring customer value directly, and applying privacy, fairness, and controlled-evaluation safeguards.
+- Added the summary to the README and execution plan. The summary contains 249 words and its PDF is one page.
+- Generated `reports/executive-summary.pdf`; validated its PDF signature and page count and visually reviewed the rendered page in the browser. `git diff --check` passed.
