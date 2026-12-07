@@ -252,6 +252,8 @@ The project uses the `work/churn-analysis` branch for dependent work. The record
 
 This report version is maintained alongside a structured README containing the current findings, reproduction steps, report links, and four analysis figures. The charts are not presented as dashboard screenshots; application screenshots will be added only after the dashboard is implemented and validated. The Git history on `work/churn-analysis` is the source of truth for the publication state of each report update.
 
+On 7 December 2026, the README, detailed Markdown/PDF report, PDF generator, Step 3 chart generator and figures, dependency update, and handoff-log updates were committed as `5c17f86` (`docs: add detailed project report and visuals`) and pushed to `origin/work/churn-analysis`. A follow-up report/log update records this publication event.
+
 ### Ongoing update protocol
 
 After every response on this project, update this Markdown report with the specific step and substeps, decisions, outputs, validation evidence, and next action; regenerate the PDF; refresh the README and figures/screenshots when relevant; then commit and push the completed update to the current project branch without prompting for approval. If there is a failed validation or a conflicting change, stop before publishing and report the blocker.

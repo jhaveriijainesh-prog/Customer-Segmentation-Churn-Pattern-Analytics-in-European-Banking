@@ -67,6 +67,7 @@ The CSV contains 10,000 rows and 14 columns. The initial and repeat audits found
 - Step 2 validation passed: generated 10,000 rows, all customer keys unique, all four segment assignments populated, no `Surname` or `Year` in the output, and exact segment counts independently matched. The generated dataset is `data/processed/european_bank_segmented.csv` and is ignored by Git.
 - Boundary edge checks passed for the exact age, credit-score, tenure, and balance thresholds, confirming values on cutoffs are assigned to the documented groups.
 - Step 2 group counts: age Under 30 1,641; 30-45 6,248; 46-59 1,585; 60+ 526. Credit score Low 3,320; Medium 3,415; High 3,265. Tenure New 3,505; Mid-term 2,968; Long-term 3,527. Balance Zero 3,617; Low positive 3,192; High positive 3,191.
+- On 7 December 2026, the detailed Step 1–3 report, PDF, structured README, chart generator and figures, report generator, and Mistune requirement were committed as `5c17f86` and pushed to `origin/work/churn-analysis`.
 - **Step 3 initial churn comparisons completed:** ran the segment tables from `data/processed/european_bank_segmented.csv` using `.venv\Scripts\python.exe`; all row and churner totals reconciled to 10,000 and 2,037 for every dimension.
 - Overall results: 2,037 churners, 7,963 retained customers, and 20.37% churn.
 - Segment results (customers / churners / within-segment churn rate / share of all churners):
