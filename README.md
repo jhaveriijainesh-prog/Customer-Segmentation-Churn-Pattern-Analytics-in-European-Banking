@@ -1,6 +1,6 @@
 # Customer Segmentation & Churn Pattern Analytics in European Banking
 
-Descriptive churn analysis using a sample banking dataset. The work covers data validation, reproducible customer segmentation, churn comparisons, recommendations, and analysis charts. A Streamlit dashboard is the next planned phase.
+Descriptive churn analysis using a sample banking dataset. The work covers data validation, reproducible customer segmentation, churn comparisons, recommendations, analysis charts, and an interactive Streamlit dashboard.
 
 > **Data note:** This is sample data, not actual bank-customer data. Findings are illustrative and must not be used to make operational decisions about real customers.
 
@@ -12,7 +12,7 @@ Descriptive churn analysis using a sample banking dataset. The work covers data 
 | Step 1 — Environment setup and data audit | Complete |
 | Step 2 — Data preparation and segment definitions | Complete |
 | Step 3 — Churn analysis, recommendations, and charts | Complete |
-| Step 4 — Streamlit dashboard | Next |
+| Step 4 — Streamlit dashboard | Complete |
 | Research paper and executive summary | Planned |
 
 ## Key findings
@@ -25,9 +25,25 @@ Descriptive churn analysis using a sample banking dataset. The work covers data 
 
 These are descriptive associations, not causes. Small subgroups and overlapping customer characteristics require cautious interpretation. See the [full project report](project-report.md) for all segment tables, limitations, and recommendations.
 
+## Dashboard screenshots
+
+These are screenshots of the running Streamlit interface, separate from the analysis figures below. Sidebar filters apply across all three tabs; the screenshot captures the main view with the sidebar collapsed.
+
+### Overview
+
+![Dashboard overview with filtered-cohort KPIs and churn charts](reports/screenshots/dashboard-overview.png)
+
+### Segment analysis
+
+![Dashboard segment analysis with geographic, age, and activity drill-downs](reports/screenshots/dashboard-segment-analysis.png)
+
+### Financial profile
+
+![Dashboard financial profile with balance-group comparisons](reports/screenshots/dashboard-financial-profile.png)
+
 ## Analysis visualizations
 
-The figures below show churn rates together with the underlying counts. **They are analysis charts, not screenshots of a dashboard UI.** Dashboard screenshots will be added after the dashboard is implemented and verified.
+The static figures below show churn rates together with the underlying counts. They complement the dashboard screenshots and are not captures of the application interface.
 
 ### Geography
 
@@ -58,8 +74,11 @@ python -m pip install -r requirements.txt
 # Validate and prepare the analysis dataset
 python prepare_data.py
 
-# Generate Step 3 charts
+# Generate the Step 3 charts
 python create_churn_charts.py
+
+# Launch the Step 4 dashboard
+python -m streamlit run app.py
 
 # Rebuild the Markdown/PDF project report
 python generate_project_report.py
@@ -80,9 +99,11 @@ The generated customer-level dataset is saved to `data/processed/european_bank_s
 | `prepare_data.py` | Validates source data and assigns the approved segments |
 | `segmentation-summary.md` | Segment definitions, counts, and boundary checks |
 | `create_churn_charts.py` | Reproducible chart generation and total checks |
+| `app.py` | Interactive Streamlit dashboard and shared filters |
 | `reports/figures/` | Generated Step 3 chart images |
+| `reports/screenshots/` | Verified screenshots of the three dashboard tabs |
 | `project-report.md` | Detailed project history, results, and decisions |
-| `reports/project-report.pdf` | Formatted report with analysis figures |
+| `reports/project-report.pdf` | Formatted report with analysis figures and dashboard screenshots |
 | `project-memory.md` | Ongoing project handoff and detailed progress log |
 
 ## Approved segment definitions
@@ -115,4 +136,4 @@ The cutoffs were selected without using the churn outcome. `CustomerId` is retai
 
 ## Next work
 
-Build and validate the Streamlit dashboard using the same prepared data and definitions. Then prepare the research paper and the required 200–300-word executive summary. Churn prediction remains optional and deferred until required deliverables are complete.
+Prepare the research paper and the required 200–300-word executive summary. Confirm the paper's required length and submission rubric from the project guide before drafting. Churn prediction remains optional and deferred until required deliverables are complete.

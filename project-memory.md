@@ -24,7 +24,9 @@ This is the ongoing project handoff log. Update it at the end of each project st
 - [PDF project report](./reports/project-report.pdf)
 - [PDF generation script](./generate_project_report.py)
 - [Dependency manifest](./requirements.txt)
-- [README with current analysis figures](./README.md)
+- [README with findings, figures, and dashboard screenshots](./README.md)
+- [Interactive dashboard](./app.py)
+- [Dashboard screenshots](./reports/screenshots/)
 
 The project PDF is also in the repository.
 
@@ -184,14 +186,42 @@ The CSV contains 10,000 rows and 14 columns. The initial and repeat audits found
 - Ran the script successfully and visually reviewed all four generated images.
 - Reproduce with `.\.venv\Scripts\python.exe create_churn_charts.py`.
 - Added `project-report.md`, `generate_project_report.py`, and `reports/project-report.pdf` to document Steps 1–3 and create a repeatable, styled PDF. The report contains the prior audit, segment definitions, all Step 3 result tables, recommendations, limitations, and the four charts.
-- Reworked `README.md` to show status, key findings, segment definitions, reproduction commands, report links, and all four analytical figures. It explicitly notes that dashboard UI screenshots are pending the dashboard phase.
+- Reworked `README.md` during Step 3 to show status, key findings, segment definitions, reproduction commands, report links, and all four analytical figures. At that stage, dashboard UI screenshots were pending the dashboard phase; Step 4 added and verified them.
 - Added `mistune==3.4.0` as a direct requirement for Markdown-to-HTML report rendering; the PDF script uses the installed Edge/Chrome headless print-to-PDF workflow.
 - Verification passed: `py_compile` for both Python scripts, `pip check`, `git diff --check`, successful PDF generation, PDF signature check, 10-page count, and four embedded chart images. The PDF was visually inspected in the browser.
 
-## Current status and next step
+## Step 4 dashboard log — 7 December 2026
+
+### Implementation and decisions
+
+- Added `app.py` as the Streamlit dashboard entry point, loading the existing ignored prepared dataset from `data/processed/european_bank_segmented.csv`.
+- Added explicit input checks for required fields, 10,000 rows, 2,037 churners, binary outcome/activity/card flags, and missing values in the dashboard fields.
+- Added shared filters for geography, age, gender, credit-score group, tenure, balance group, product count, activity, and credit-card ownership. Filtered rates use the filtered customer count as their denominator.
+- Implemented Overview, Segment analysis, and Financial profile tabs. All tables are aggregate-only; no customer IDs or row-level records are displayed.
+- Kept a visible sample-data disclaimer and descriptive/non-causal caveats. Balance and estimated salary are not described as profitability, revenue, or lifetime value.
+- After visual review, reduced overview table columns to the decision-useful segment/customer/churner/rate fields. Ordered the age-by-geography and activity-by-tenure drill-downs using the approved segment order, gave them human-readable headers, and expanded the age/geography table so all 12 cells are visible.
+- Captured and visually checked three UI screenshots in `reports/screenshots/`, distinct from the Step 3 analysis charts.
+- Updated the README and detailed report to include the UI screenshots and dashboard launch instructions; regenerated the 15-page PDF with all seven images embedded (four analysis figures plus three dashboard screenshots).
+
+### Validation results
+
+- `py_compile` passed for `app.py`; `git diff --check` passed.
+- `AppTest` default KPIs: 10,000 customers, 2,037 churners, 20.37% churn.
+- `AppTest` active-only KPIs: 5,151 customers, 735 churners, 14.27% churn.
+- Verified 12 age-by-geography and 6 activity-by-tenure cells, with complete cell counts, readable headers, and expected ordering.
+- Earlier dashboard smoke checks confirmed Germany × age 46–59 at 492 / 331 / 67.28%, high-positive-balance at 3,191 / 771 / 24.16%, and financial-profile behavior for filtered/unfiltered balance selections.
+- The initial bare-mode `AppTest` call exceeded its default 3-second timeout while loading the dashboard; re-running with a 20-second timeout passed. Streamlit emitted its bare-mode missing-`ScriptRunContext` warning. Browser QA rendered all three tabs without an app exception; the chart renderer emitted Vega scale-binding warnings.
+- Stopped the temporary QA Streamlit server by its specific process IDs and verified no matching server remained. Its launcher logged `ConnectionResetError` / `WinError 10054` callbacks while browser connections closed during shutdown.
+- `pip check` found no broken requirements; the regenerated PDF has a valid signature and 15 pages; `git diff --check` passes.
+
+### Step 4 status and next work
 
 **Step 1 — Setup and data audit: complete.**
+
 **Step 2 — Prepare analysis data and define segments: complete.**
+
 **Step 3 — Segment comparisons, synthesis, and charts: complete.**
 
-Next, build the Streamlit dashboard modules from the validated analysis and charts, ensuring filtered rates and counts reconcile to the same source data.
+**Step 4 — Interactive Streamlit dashboard: complete.**
+
+Next, confirm the research-paper length and rubric from the project guide, then draft the paper and the required 200–300-word executive summary. Keep churn prediction deferred until required deliverables are complete.

@@ -4,7 +4,7 @@
 
 **Report date:** 7 December 2026
 
-**Project status:** Steps 1–3 complete; dashboard is next
+**Project status:** Steps 1–4 complete; research paper and executive summary remain
 
 **Working branch:** `work/churn-analysis`
 
@@ -12,7 +12,7 @@
 
 ## 1. Executive overview
 
-This project prepares and analyzes a 10,000-row sample banking dataset to understand how customer churn varies across geography, age, gender, credit score, tenure, balance, number of products, credit-card ownership, and activity status. Work to date includes an initial audit, documented segment rules, a reusable data-preparation script, validated churn tables, deeper cross-segment comparisons, evidence-based follow-up recommendations, and four reproducible charts.
+This project prepares and analyzes a 10,000-row sample banking dataset to understand how customer churn varies across geography, age, gender, credit score, tenure, balance, number of products, credit-card ownership, and activity status. Work to date includes an initial audit, documented segment rules, a reusable data-preparation script, validated churn tables, deeper cross-segment comparisons, evidence-based follow-up recommendations, four reproducible charts, and a three-tab Streamlit dashboard with shared cohort filters.
 
 There are 2,037 churners and 7,963 retained customers, for an overall churn rate of **20.37%**. The most notable descriptive patterns are a higher churn rate in Germany (32.44%), in the 46–59 age group (51.10%), and among inactive customers (26.85% versus 14.27% among active customers). Within every geography, the 46–59 group has the highest rate; Germany’s 46–59 cell is 67.28% (331 of 492).
 
@@ -250,7 +250,7 @@ During the prior notebook attempt, the file was configured with an MSSQL/SQL ker
 
 The project uses the `work/churn-analysis` branch for dependent work. The recorded history includes the initial project understanding/plan, Step 1 audit/environment setup (`abe2322`), Step 2 segmentation preparation (`44e890c`), and the progress/decision log (`f80ff33`). Step 1 and Step 2 were pushed and fast-forwarded to `main` as recorded in the handoff log.
 
-This report version is maintained alongside a structured README containing the current findings, reproduction steps, report links, and four analysis figures. The charts are not presented as dashboard screenshots; application screenshots will be added only after the dashboard is implemented and validated. The Git history on `work/churn-analysis` is the source of truth for the publication state of each report update.
+The structured README contains the current findings, reproduction steps, report links, four analysis figures, and three verified dashboard screenshots. Static analysis charts and dashboard UI captures are labeled separately. The Git history on `work/churn-analysis` is the source of truth for the publication state of each report update.
 
 On 7 December 2026, the README, detailed Markdown/PDF report, PDF generator, Step 3 chart generator and figures, dependency update, and handoff-log updates were committed as `5c17f86` (`docs: add detailed project report and visuals`) and pushed to `origin/work/churn-analysis`. A follow-up report/log update records this publication event.
 
@@ -258,11 +258,63 @@ On 7 December 2026, the README, detailed Markdown/PDF report, PDF generator, Ste
 
 After every response on this project, update this Markdown report with the specific step and substeps, decisions, outputs, validation evidence, and next action; regenerate the PDF; refresh the README and figures/screenshots when relevant; then commit and push the completed update to the current project branch without prompting for approval. If there is a failed validation or a conflicting change, stop before publishing and report the blocker.
 
-## 8. Next planned work
+## 8. Step 4: Interactive Streamlit dashboard
 
-1. Build the Streamlit dashboard: overall KPIs, geography comparisons, age/tenure views, and a clearly qualified financial-profile explorer.
-2. Add filters and drill-downs; display counts alongside rates.
-3. Validate that dashboard values match the prepared data and analysis tables.
-4. Draft the research paper after checking the rubric and required length.
-5. Prepare the required 200–300-word executive summary and complete the final review.
-6. Keep churn prediction deferred unless all required deliverables are complete and time permits.
+**Status: complete.** The dashboard was built from the validated prepared dataset and the Step 2 segment definitions. The application is launched from the repository root with `python -m streamlit run app.py`; if the processed data is absent, regenerate it with `.\.venv\Scripts\python.exe prepare_data.py`.
+
+### 8.1 Data loading and safety checks
+
+- Added `app.py` with a cached prepared-data loader. It checks that the required analysis columns exist, that there are exactly 10,000 rows, that dashboard fields contain no missing values, that `Exited`, `HasCrCard`, and `IsActiveMember` are binary, and that the churn total is 2,037.
+- Derived readable activity and credit-card labels for display. If the prepared file is missing or fails a validation, the app raises an explicit error instead of presenting a success-shaped empty dashboard.
+- Kept customer identifiers and row-level customer records out of all dashboard tables. The app displays aggregate counts, rates, medians, and group summaries only.
+- Added a visible sample-data warning and a closing note that comparisons are descriptive associations, not causal effects. Balance and estimated salary are explicitly not described as profitability, revenue, or lifetime value.
+
+### 8.2 Shared filters and overview
+
+- Added shared sidebar controls for geography, age group, gender, credit-score group, tenure group, balance group, number of products, activity status, and credit-card ownership. All three tabs use the same filtered cohort.
+- Added customer, churner, churn-rate, and retained KPIs. The dashboard states the filtered customer count used as the denominator, so rates are interpreted against the current cohort.
+- Added the overview tab with geography churn rates, the filtered-cohort baseline, age-group comparisons, tenure comparisons, and aggregate tables. The compact overview tables retain the segment name, customer count, churner count, and churn rate.
+
+### 8.3 Segment analysis and drill-downs
+
+- Added a selectable segment comparison for the dashboard's geography, age, gender, credit-score, tenure, balance, product-count, credit-card, and activity dimensions.
+- Added detailed aggregate tables with customer and churner counts, retained counts, within-segment churn rates, and shares of filtered-cohort churners.
+- Added age-by-geography and activity-by-tenure drill-down tables. Their row order follows the approved segment order (Under 30 through 60+; France, Germany, Spain; inactive before active; new through long-term), and the column labels are human-readable. The tables expose all 12 and 6 cells, respectively, without requiring the user to scroll internally.
+
+### 8.4 Financial-profile explorer
+
+- Added a balance-proxy selector that can focus the financial profile on all matching balance groups or one selected group; the selected group intersects with the shared sidebar filters.
+- Added customers-in-view, churners, churn rate, median balance, and median estimated salary metrics, plus aggregate balance-group churn and churn-status profile tables.
+- Added explicit empty-selection handling and cautions that these financial indicators do not measure profitability or customer lifetime value.
+
+### 8.5 Validation and visual QA
+
+- Python compilation passed for `app.py`.
+- Streamlit `AppTest` confirmed the default cohort KPIs (10,000 customers, 2,037 churners, 20.37% churn) and active-only KPIs (5,151 customers, 735 churners, 14.27% churn).
+- The 12 age-by-geography cells and 6 activity-by-tenure cells were checked for complete row counts, friendly headers, and approved ordering. A prior dashboard smoke test also confirmed Germany × age 46–59 at 492 customers / 331 churners / 67.28%, and the high-positive-balance group at 3,191 / 771 / 24.16%.
+- A first bare-mode `AppTest` run hit Streamlit's default three-second timeout while loading the dashboard tabs. Re-running with a 20-second test timeout passed; this was a test-harness timeout, not an application exception. Bare-mode runs continue to show Streamlit's documented missing-`ScriptRunContext` warning.
+- Browser QA rendered Overview, Segment analysis, and Financial profile in Chromium at a desktop-sized viewport. The screenshots were visually inspected, including all dashboard tables. The browser console emitted Vega scale-binding warnings from chart rendering; no Streamlit application exception was observed.
+- After screenshot collection, the temporary Streamlit server processes were stopped by their specific process IDs and verified absent. The launcher logged Python `ConnectionResetError` / Windows `WinError 10054` callbacks as the already-open browser connections closed; this occurred during QA-server shutdown, not while rendering the dashboard.
+- `git diff --check` passed after implementation and layout updates.
+- Regenerated `reports/project-report.pdf`; validated the `%PDF-` signature, 15 pages, and seven embedded images (four analysis figures plus three dashboard screenshots). `pip check` reported no broken requirements.
+
+### 8.6 Dashboard screenshots
+
+These are screenshots of the running dashboard, distinct from the static Step 3 analysis figures. The sidebar is collapsed in the captures so the aggregate visualizations and tables have a readable desktop-width layout.
+
+![Dashboard overview](reports/screenshots/dashboard-overview.png)
+
+![Dashboard segment analysis and drill-downs](reports/screenshots/dashboard-segment-analysis.png)
+
+![Dashboard financial profile](reports/screenshots/dashboard-financial-profile.png)
+
+### 8.7 Outcome and next step
+
+Step 4 is complete: the interactive dashboard uses the same prepared data and documented segments as the prior analysis, its filtered metrics reconcile with the known dataset totals, and the README and PDF include dashboard-specific screenshots. No sample customer-level processed dataset was added to Git.
+
+## 9. Next work
+
+1. Prepare the research paper after confirming its required length and submission rubric from the project guide.
+2. Draft the required 200–300-word executive summary.
+3. Complete the final review of the project guide's deliverables and update this report, the PDF, README, and project log as the remaining work proceeds.
+4. Keep churn prediction deferred unless all required deliverables are complete and time permits.
