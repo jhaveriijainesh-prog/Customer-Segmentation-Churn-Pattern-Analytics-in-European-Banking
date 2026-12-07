@@ -80,6 +80,8 @@ Shared filters update the displayed cohort. The dashboard reports aggregate coun
 
 If the generated dataset is absent, the app runs the existing validation and preparation workflow from the tracked source CSV on startup. The generated customer-level file remains in the git-ignored `data/processed/` directory, so deployment does not require committing a second copy of row-level data. The repository README documents the Streamlit Community Cloud setup; verify data-sharing permissions and app visibility before publishing.
 
+**Live deployment:** [European Bank Churn Explorer](https://jhaveriijainesh-bank-churn-dashboard.streamlit.app/), hosted on Streamlit Community Cloud from `work/churn-analysis`. The initial live smoke test loaded the dashboard and showed 10,000 customers, 2,037 churners, and a 20.37% churn rate.
+
 ![Dashboard overview](reports/screenshots/dashboard-overview.png)
 
 ![Dashboard segment analysis](reports/screenshots/dashboard-segment-analysis.png)

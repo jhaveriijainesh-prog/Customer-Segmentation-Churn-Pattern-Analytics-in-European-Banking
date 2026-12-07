@@ -26,6 +26,8 @@ These are descriptive, unadjusted associations. They do not establish causes or 
 
 The dashboard offers an overview, segment comparisons, and financial-profile views. The screenshots below show the application interface; they are separate from the static analysis figures.
 
+**Live dashboard:** [Open the European Bank Churn Explorer](https://jhaveriijainesh-bank-churn-dashboard.streamlit.app/)
+
 ### Overview
 
 ![Dashboard overview with filtered-cohort KPIs and churn charts](reports/screenshots/dashboard-overview.png)
