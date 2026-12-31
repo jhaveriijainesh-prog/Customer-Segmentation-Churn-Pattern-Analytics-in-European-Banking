@@ -28,6 +28,8 @@ The dashboard offers an overview, segment comparisons, and financial-profile vie
 
 **Live dashboard:** [Open the European Bank Churn Explorer](https://jhaveriijainesh-bank-churn-dashboard.streamlit.app/)
 
+Sidebar filters are applied together. If a combination returns no records, add values to one or more filters or set activity and credit-card ownership to **All**.
+
 ### Overview
 
 ![Dashboard overview with filtered-cohort KPIs and churn charts](reports/screenshots/dashboard-overview.png)
@@ -87,6 +89,9 @@ python prepare_data.py
 
 # Generate the analysis charts
 python create_churn_charts.py
+
+# Run dashboard filter regression tests
+python -m unittest discover -s tests -v
 
 # Run the interactive dashboard
 python -m streamlit run app.py

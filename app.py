@@ -151,6 +151,9 @@ def apply_filters(data: pd.DataFrame) -> pd.DataFrame:
     with st.sidebar:
         st.header("Filter the sample")
         st.caption("Filters update all dashboard tabs.")
+        st.caption(
+            "Filters apply together: a customer must match every selected value."
+        )
         geography = st.multiselect(
             "Geography",
             GEOGRAPHY_ORDER,
@@ -424,7 +427,12 @@ def main() -> None:
     data = load_data()
     filtered_data = apply_filters(data)
     if filtered_data.empty:
-        st.warning("No customers match the selected filters. Adjust the sidebar filters.")
+        st.warning("No customers match all the selected sidebar filters.")
+        st.info(
+            "These filters are combined. Add another value to one or more sidebar "
+            "filters, or set Activity status and Credit-card ownership to All."
+        )
+        st.caption(f"Showing 0 of {len(data):,} customers.")
         st.stop()
 
     st.caption(

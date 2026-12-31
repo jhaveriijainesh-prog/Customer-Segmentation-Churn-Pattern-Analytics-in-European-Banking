@@ -76,7 +76,7 @@ The Streamlit dashboard presents aggregate summaries in three views:
 - **Segment analysis:** selectable segment comparisons and age-by-geography and activity-by-tenure drill-downs.
 - **Financial profile:** exploratory balance-group comparisons and estimated-salary summaries, with an explicit caveat that these are not measures of customer value.
 
-Shared filters update the displayed cohort. The dashboard reports aggregate counts and rates; it does not display customer identifiers or row-level records.
+Shared filters update the displayed cohort and are applied together. Some combinations can return no matching records; the dashboard explains how to broaden those filters. The dashboard reports aggregate counts and rates; it does not display customer identifiers or row-level records.
 
 If the generated dataset is absent, the app runs the existing validation and preparation workflow from the tracked source CSV on startup. The generated customer-level file remains in the git-ignored `data/processed/` directory, so deployment does not require committing a second copy of row-level data. The repository README documents the Streamlit Community Cloud setup; verify data-sharing permissions and app visibility before publishing.
 
@@ -114,6 +114,7 @@ The analysis workflow was validated with Python 3.14. Run the following commands
 python -m pip install -r requirements.txt
 python prepare_data.py
 python create_churn_charts.py
+python -m unittest discover -s tests -v
 python -m streamlit run app.py
 ```
 
