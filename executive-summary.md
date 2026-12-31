@@ -1,6 +1,6 @@
 # Executive Summary
 
-This project examined churn patterns in a supplied 10,000-record European banking sample to describe where exits are concentrated and what the available data can support. The dataset’s source, sampling frame, and license are undocumented; findings describe this file only and should not be generalized to a bank or the wider European market.
+This project examined churn patterns in a 10,000-record synthetic European banking dataset, as confirmed by the project owner, to describe where exits are concentrated and what the available data can support. The dataset’s source, generation method, and license are undocumented; findings describe this file only and should not be generalized to a bank or the wider European market.
 
 Overall, 2,037 records were marked as exited (20.37%). Germany had a 32.44% recorded rate, versus 16.15% in France and 16.67% in Spain. Customers aged 46–59 had the highest marginal age-group rate (51.10%). The Germany-by-age-46–59 group recorded 67.28% (331 of 492). Inactive customers had a higher rate than active customers (26.85% versus 14.27%); differences remained 12.37–12.82 percentage points within each tenure band. These are unadjusted comparisons, not evidence that geography, age, or inactivity caused exits. All 60 records with four products were marked exited, making this small group a priority for data-definition checks.
 

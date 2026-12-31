@@ -2,7 +2,7 @@
 
 An exploratory analysis of customer churn in a supplied European banking sample. The project validates and segments the data, compares churn rates across customer groups, and presents the findings in an executive summary, research paper, and interactive dashboard.
 
-> **Data scope:** The dataset contains 10,000 sample records; its source and sampling frame are not documented. Findings describe this file only and are not verified results for a real bank or suitable for customer-level decisions.
+> **Data scope:** The project owner confirms that the 10,000-record dataset is synthetic. Its source, generation method, and license are undocumented. Findings describe this file only and are not verified results for a real bank or suitable for customer-level decisions.
 
 ## Project overview
 
@@ -28,7 +28,7 @@ The dashboard offers an overview, segment comparisons, and financial-profile vie
 
 **Live dashboard:** [Open the European Bank Churn Explorer](https://jhaveriijainesh-bank-churn-dashboard.streamlit.app/)
 
-The Streamlit app is configured as public, so anyone with its link can view it. The GitHub repository remains private.
+The Streamlit app and GitHub repository are public. Anyone can view the dashboard and repository files, including the synthetic dataset.
 
 Sidebar filters are applied together. If a combination returns no records, add values to one or more filters or set activity and credit-card ownership to **All**.
 
@@ -115,7 +115,7 @@ The app creates the processed dataset from the tracked `European_Bank.csv` the f
 2. In Streamlit Community Cloud, create an app from this repository and select the `work/churn-analysis` branch and `app.py` as the main file.
 3. Deploy the app and open its URL to confirm the dashboard loads before sharing the link.
 
-The app is currently public. Confirm the source data is permitted for external hosting before deployment or continued publication. The dashboard displays aggregate summaries, not customer-level rows.
+The app and repository are currently public. The dataset is synthetic as confirmed by the project owner, but its source and license are undocumented. The dashboard displays aggregate summaries, not customer-level rows.
 
 ## Project files
 

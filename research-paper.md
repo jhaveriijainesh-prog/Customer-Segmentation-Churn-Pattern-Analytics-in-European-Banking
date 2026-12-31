@@ -6,13 +6,13 @@
 
 **Study design:** Exploratory, descriptive analysis
 
-**Dataset:** Supplied 10,000-record sample; source provenance not provided
+**Dataset:** 10,000-record synthetic dataset (confirmed by project owner); source provenance not provided
 
-> **Data-use warning:** The supplied file is sample data, not verified records from an identified bank. The results describe this file only. They are not validated findings about a real bank and must not be used to make customer-level decisions.
+> **Data-use warning:** The project owner confirmed that the supplied file is synthetic, not verified records from an identified bank. Its source, generation method, and license are undocumented. The results describe this file only, are not validated findings about a real bank, and must not be used to make customer-level decisions.
 
 ## Abstract
 
-This paper describes how the recorded churn outcome varies across customer segments in a supplied European banking sample. The dataset contains 10,000 records, including 2,037 customers marked as exited (20.37%). Comparisons use counts and within-group churn rates across geography, age, gender, credit score, tenure, balance, product count, credit-card ownership, and activity status. Germany has the highest country-level rate (32.44%); ages 46–59 have the highest marginal age-group rate (51.10%); and the Germany-by-age 46–59 cell records 67.28% (331 of 492). Inactive customers have a 26.85% rate compared with 14.27% among active customers. Positive-balance groups are near 24%, while the zero-balance group is 13.82%. These are unadjusted descriptive associations: the data has no useful time variation, its provenance and sampling frame are unknown, and it contains no revenue or customer-lifetime-value measure. Extreme product-count rates occur in small groups, including 60 customers with four products, all marked as exited. Findings therefore motivate validation and further study, not causal explanations or targeting rules.
+This paper describes how the recorded churn outcome varies across customer segments in a supplied synthetic European banking dataset, as confirmed by the project owner. The dataset contains 10,000 records, including 2,037 customers marked as exited (20.37%). Comparisons use counts and within-group churn rates across geography, age, gender, credit score, tenure, balance, product count, credit-card ownership, and activity status. Germany has the highest country-level rate (32.44%); ages 46–59 have the highest marginal age-group rate (51.10%); and the Germany-by-age 46–59 cell records 67.28% (331 of 492). Inactive customers have a 26.85% rate compared with 14.27% among active customers. Positive-balance groups are near 24%, while the zero-balance group is 13.82%. These are unadjusted descriptive associations: the data has no useful time variation, its source, generation method, sampling frame, and license are undocumented, and it contains no revenue or customer-lifetime-value measure. Extreme product-count rates occur in small groups, including 60 customers with four products, all marked as exited. Findings therefore motivate validation and further study, not causal explanations or targeting rules.
 
 **Keywords:** customer attrition; banking; churn; exploratory data analysis; segmentation; descriptive statistics
 
@@ -38,7 +38,7 @@ This distinction also limits interpretation. A higher observed rate in a group d
 
 ### 3.1 Dataset and validation
 
-The supplied `European_Bank.csv` contains 10,000 rows and 14 columns (European_Bank.csv, n.d.). The project audit found no missing values, malformed rows, duplicate customer identifiers, or invalid values in the binary outcome and engagement fields. The `Exited` field contains 2,037 ones and 7,963 zeroes. The file's original source, sampling frame, collection process, and license were not provided; the project description of the data as sample data is therefore retained.
+The supplied `European_Bank.csv` contains 10,000 rows and 14 columns (European_Bank.csv, n.d.). The project owner confirmed that the dataset is synthetic. The project audit found no missing values, malformed rows, duplicate customer identifiers, or invalid values in the binary outcome and engagement fields. The `Exited` field contains 2,037 ones and 7,963 zeroes. The file's source, generation method, sampling frame, collection process, and license were not provided.
 
 `CustomerId` was kept only as a record key and excluded from comparisons. `Surname` was excluded because it is identifying text, and `Year` was excluded from segment comparisons because it is 2025 for every record. The raw CSV was not modified. No row-level records or identifiers are reproduced in this paper.
 
