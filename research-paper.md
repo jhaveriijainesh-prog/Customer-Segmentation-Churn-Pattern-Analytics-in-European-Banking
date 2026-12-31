@@ -18,7 +18,7 @@ This paper describes how the recorded churn outcome varies across customer segme
 
 ## 1. Introduction
 
-The supplied project brief asks for an overall churn measure, comparisons across customer segments and European regions, and exploration of engagement and financial profiles (Unified Mentor, n.d.). The present paper addresses those objectives using the supplied sample file, while narrowing conclusions to what its variables can support.
+This paper describes churn patterns across customer segments and European regions, with additional exploration of engagement and financial profiles. The analysis is limited to what the supplied synthetic dataset can support.
 
 The research questions are:
 
@@ -217,7 +217,5 @@ The supplied sample records an overall churn rate of 20.37%, with notable unadju
 ## References
 
 European_Bank.csv. (n.d.). *Supplied sample dataset* [Source, sampling frame, and license not stated].
-
-Unified Mentor. (n.d.). *Customer Segmentation & Churn Pattern Analytics in European Banking: Technical documentation* [Project guide].
 
 Van den Poel, D., & Lariviere, B. (2004). Customer attrition analysis for financial services using proportional hazard models. *European Journal of Operational Research, 157*(1), 196–217. https://doi.org/10.1016/S0377-2217(03)00069-9

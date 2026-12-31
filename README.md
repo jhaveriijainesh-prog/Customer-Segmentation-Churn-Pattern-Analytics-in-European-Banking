@@ -12,6 +12,15 @@ An exploratory analysis of customer churn in a supplied European banking sample.
 - Provides static analysis charts and a Streamlit dashboard with shared filters and three views: overview, segment analysis, and financial profile.
 - Documents the methods, findings, recommendations, and limitations in a research paper.
 
+## Application architecture
+
+| Layer | Implementation |
+|---|---|
+| Frontend | `app.py` uses Streamlit to render the filter sidebar, Overview, Segment analysis, and Financial profile tabs, with interactive metrics, charts, and tables. |
+| Data processing | `prepare_data.py` validates the synthetic CSV and creates analysis segments. `app.py` filters the prepared data and calculates aggregate results. |
+| Backend services | There is no separate API server or database; the Streamlit application and data processing run in Python. |
+| Static charts | `create_churn_charts.py` generates the reproducible analysis figures. |
+
 ## Key findings
 
 - Overall recorded churn is **20.37%** (2,037 of 10,000 records).
@@ -44,26 +53,6 @@ Sidebar filters are applied together. If a combination returns no records, add v
 
 ![Dashboard financial profile with balance-group comparisons](reports/screenshots/dashboard-financial-profile.png)
 
-## Analysis visualizations
-
-The static figures show churn rates together with underlying counts.
-
-### Geography
-
-![Churn rate by geography](reports/figures/01_churn_by_geography.png)
-
-### Age and geography
-
-![Churn rate by age group and geography](reports/figures/02_churn_by_age_and_geography.png)
-
-### Activity and tenure
-
-![Churn rate by activity status and tenure](reports/figures/03_churn_by_activity_and_tenure.png)
-
-### Balance groups
-
-![Churn rate by balance group](reports/figures/04_churn_by_balance_group.png)
-
 ## Methodology
 
 Churn rate is calculated as the number of records marked exited in a group divided by the total records in that group. Counts are shown with rates so group sizes remain visible. The analysis is descriptive and does not fit a predictive or causal model.
@@ -77,70 +66,48 @@ Churn rate is calculated as the number of records marked exited in a group divid
 
 Segment cutoffs were selected without using the churn outcome. `CustomerId` is used only as a record key. `Surname` and the constant `Year` field are excluded from analytical comparisons.
 
-## Reproduce the analysis
+## Run and test locally
 
-The workflow was validated with Python 3.14. Run these commands from the repository root in PowerShell:
+Run these commands from the repository root:
 
-```powershell
-py -3.14 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+```shell
+python -m venv .venv
+# Activate the virtual environment for your operating system.
 python -m pip install -r requirements.txt
 
-# Validate the source data and create the segmented dataset
+# Validate the data and create the segmented dataset.
 python prepare_data.py
 
-# Generate the analysis charts
+# Generate static charts.
 python create_churn_charts.py
 
-# Run dashboard filter regression tests
+# Run focused dashboard filter tests.
 python -m unittest discover -s tests -v
 
-# Run the interactive dashboard
+# Start the interactive dashboard.
 python -m streamlit run app.py
-
-# Generate the research-paper PDF
-python generate_project_report.py --source research-paper.md --output reports/research-paper.pdf
-
-# Generate the formal project-report PDF
-python generate_project_report.py
 ```
 
-PDF generation requires Microsoft Edge or Google Chrome installed locally. The processed customer-level dataset is written to `data/processed/european_bank_segmented.csv`; that generated directory is git-ignored. Static charts are written to `reports/figures/`.
-
-## Deploy the dashboard
-
-The app creates the processed dataset from the tracked `European_Bank.csv` the first time it starts, so the generated customer-level file does not need to be committed. To publish with Streamlit Community Cloud:
-
-1. Push the project branch to GitHub.
-2. In Streamlit Community Cloud, create an app from this repository and select the `work/churn-analysis` branch and `app.py` as the main file.
-3. Deploy the app and open its URL to confirm the dashboard loads before sharing the link.
-
-The app and repository are currently public. The dataset is synthetic as confirmed by the project owner, but its source and license are undocumented. The dashboard displays aggregate summaries, not customer-level rows.
+The processed dataset is generated locally at `data/processed/european_bank_segmented.csv` and is excluded from Git. Static charts are written to `reports/figures/`.
 
 ## Project files
 
 | Path | Description |
 |---|---|
 | `European_Bank.csv` | Supplied sample dataset (retained unchanged) |
-| `European_Banking_Churn_Project_Guide.md` | Original project brief and deliverable requirements |
-| `European_Banking_Churn_Project_Guide.pdf` | PDF copy of the project brief |
-| `prepare_data.py` | Data validation and segment creation |
-| `create_churn_charts.py` | Reproducible chart generation and total checks |
-| `app.py` | Interactive Streamlit dashboard |
-| `executive-summary.md` | Stakeholder-focused summary of the findings and recommendations |
-| `reports/executive-summary.pdf` | Formatted executive summary |
-| `research-paper.md` | Research paper with results, recommendations, and limitations |
-| `reports/research-paper.pdf` | Formatted research-paper PDF |
-| `reports/figures/` | Static analysis charts |
+| `app.py` | Streamlit frontend and interactive analysis |
+| `prepare_data.py` | Data validation and segmentation |
+| `create_churn_charts.py` | Static figure generation |
+| `tests/test_app.py` | Dashboard filter regression tests |
+| `research-paper.md` / `reports/research-paper.pdf` | Research paper |
+| `executive-summary.md` / `reports/executive-summary.pdf` | Executive summary |
+| `project-report.md` / `reports/project-report.pdf` | Detailed project report |
 | `reports/screenshots/` | Dashboard screenshots |
-| `data-audit.md` | Data validation details |
-| `segmentation-summary.md` | Segment definitions and counts |
-| `project-report.md` | Formal report covering methods, results, dashboard, recommendations, and limitations |
-| `reports/project-report.pdf` | PDF version of the formal project report |
+| `reports/figures/` | Static analysis charts |
 
 ## Limitations
 
-- Results describe the supplied sample only; provenance and sampling frame are undocumented.
+- Results describe the synthetic dataset only; source, generation method, sampling frame, and license are undocumented.
 - Group rates are unadjusted and do not establish that a characteristic causes churn.
 - The `Year` field has no useful variation, so the data does not support a churn timeline or time-to-event analysis.
 - Account balance and estimated salary are not measures of bank revenue, profitability, or customer lifetime value.

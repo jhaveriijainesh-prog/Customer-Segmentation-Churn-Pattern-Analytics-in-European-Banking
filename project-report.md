@@ -78,7 +78,11 @@ The Streamlit dashboard presents aggregate summaries in three views:
 
 Shared filters update the displayed cohort and are applied together. Some combinations can return no matching records; the dashboard explains how to broaden those filters. The dashboard reports aggregate counts and rates; it does not display customer identifiers or row-level records.
 
-If the generated dataset is absent, the app runs the existing validation and preparation workflow from the tracked source CSV on startup. The generated customer-level file remains in the git-ignored `data/processed/` directory, so deployment does not require committing a second copy of row-level data. The repository README documents the Streamlit Community Cloud setup; verify data-sharing permissions and app visibility before publishing.
+### Application architecture
+
+The frontend and application logic are implemented together in the Streamlit app. `app.py` renders the filter sidebar and three dashboard views, then calculates aggregate summaries for the selected cohort. `prepare_data.py` validates the supplied synthetic CSV and creates the segmented dataset. There is no separate API service or database. `create_churn_charts.py` produces static figures for the reports.
+
+If the generated dataset is absent, the app runs the existing validation and preparation workflow from the tracked source CSV on startup. The generated customer-level file remains in the git-ignored `data/processed/` directory, so deployment does not require committing a second copy of row-level data. The README documents the application architecture and local run/test instructions.
 
 **Live deployment:** [European Bank Churn Explorer](https://jhaveriijainesh-bank-churn-dashboard.streamlit.app/), hosted on Streamlit Community Cloud from `work/churn-analysis`. The app and GitHub repository are public, so anyone can view the dashboard and repository files. The live smoke test loaded the dashboard and showed 10,000 customers, 2,037 churners, and a 20.37% churn rate. The project owner confirmed that the dataset is synthetic; its source, generation method, and license remain undocumented.
 
@@ -133,6 +137,3 @@ PDF generation requires Microsoft Edge or Google Chrome. The processed dataset i
 | [README](README.md) | Project overview, key findings, setup, and dashboard screenshots |
 | [Research paper](research-paper.md) | Detailed analysis, tables, discussion, and references |
 | [Executive summary](executive-summary.md) | Concise stakeholder-focused findings and recommendations |
-| [Project guide](European_Banking_Churn_Project_Guide.md) | Supplied project brief and requirements |
-| [Data audit](data-audit.md) | Structural checks, value checks, and data-scope notes |
-| [Segmentation summary](segmentation-summary.md) | Segment boundaries, counts, and validation details |
