@@ -28,6 +28,8 @@ The dashboard offers an overview, segment comparisons, and financial-profile vie
 
 **Live dashboard:** [Open the European Bank Churn Explorer](https://jhaveriijainesh-bank-churn-dashboard.streamlit.app/)
 
+The Streamlit app is configured as public, so anyone with its link can view it. The GitHub repository remains private.
+
 Sidebar filters are applied together. If a combination returns no records, add values to one or more filters or set activity and credit-card ownership to **All**.
 
 ### Overview
@@ -113,7 +115,7 @@ The app creates the processed dataset from the tracked `European_Bank.csv` the f
 2. In Streamlit Community Cloud, create an app from this repository and select the `work/churn-analysis` branch and `app.py` as the main file.
 3. Deploy the app and open its URL to confirm the dashboard loads before sharing the link.
 
-Check the app's visibility and confirm the source data is permitted for external hosting before deployment. The dashboard displays aggregate summaries, not customer-level rows.
+The app is currently public. Confirm the source data is permitted for external hosting before deployment or continued publication. The dashboard displays aggregate summaries, not customer-level rows.
 
 ## Project files
 
