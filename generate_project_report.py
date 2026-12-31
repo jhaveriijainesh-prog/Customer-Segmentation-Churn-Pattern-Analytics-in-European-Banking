@@ -1,5 +1,6 @@
-"""Render the Markdown project report to a styled PDF using Edge or Chrome."""
+"""Render a Markdown document to a styled PDF using Edge or Chrome."""
 
+import argparse
 import os
 import shutil
 import subprocess
@@ -130,14 +131,31 @@ hr {{ border: 0; border-top: 1px solid #d4dde5; margin: 15pt 0; }}
 
 
 def main() -> None:
-    markdown_text = SOURCE_PATH.read_text(encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--source",
+        type=Path,
+        default=SOURCE_PATH,
+        help="Markdown source file (defaults to project-report.md)",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=OUTPUT_PATH,
+        help="PDF output file (defaults to reports/project-report.pdf)",
+    )
+    args = parser.parse_args()
+    source_path = args.source.resolve()
+    output_path = args.output.resolve()
+
+    markdown_text = source_path.read_text(encoding="utf-8")
     html_text = render_html(markdown_text)
     browser = find_browser()
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(prefix="churn-report-") as temp_dir:
         temp_path = Path(temp_dir)
-        html_path = temp_path / "project-report.html"
+        html_path = temp_path / f"{source_path.stem}.html"
         profile_path = temp_path / "browser-profile"
         html_path.write_text(html_text, encoding="utf-8")
         command = [
@@ -146,18 +164,19 @@ def main() -> None:
             "--disable-gpu",
             "--no-pdf-header-footer",
             f"--user-data-dir={profile_path}",
-            f"--print-to-pdf={OUTPUT_PATH}",
+            f"--print-to-pdf={output_path}",
             html_path.as_uri(),
         ]
         subprocess.run(command, check=True, timeout=180, capture_output=True, text=True)
 
-    if not OUTPUT_PATH.is_file() or OUTPUT_PATH.stat().st_size < 10_000:
-        raise RuntimeError(f"PDF output is missing or unexpectedly small: {OUTPUT_PATH}")
-    signature = OUTPUT_PATH.read_bytes()[:5]
+    if not output_path.is_file() or output_path.stat().st_size < 10_000:
+        raise RuntimeError(f"PDF output is missing or unexpectedly small: {output_path}")
+    signature = output_path.read_bytes()[:5]
     if signature != b"%PDF-":
-        raise RuntimeError(f"Generated file is not a PDF: {OUTPUT_PATH}")
+        raise RuntimeError(f"Generated file is not a PDF: {output_path}")
 
-    print(f"Generated {OUTPUT_PATH.relative_to(ROOT)} ({OUTPUT_PATH.stat().st_size:,} bytes)")
+    relative_output = os.path.relpath(output_path, ROOT)
+    print(f"Generated {relative_output} ({output_path.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":

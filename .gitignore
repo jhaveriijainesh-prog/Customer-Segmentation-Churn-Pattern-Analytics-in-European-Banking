@@ -5,3 +5,10 @@ __pycache__/
 .env
 .streamlit/secrets.toml
 data/processed/
+
+# Local planning and development history; excluded from the submission branch.
+execution-plan.md
+project-memory.md
+project-understanding.md
+project-development-log.md
+reports/project-development-log.pdf
